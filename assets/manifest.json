@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "model": "gpt-image-2.5-sunburst",
+  "quality": "high",
+  "styles": {
+    "icon": "Single game UI icon for a vibrant anime-style Roblox inventory menu. Chunky, bold silhouette that reads clearly at 32 px. Clean vector-like cel shading: off-white main fill (#F4EEFF) with soft lavender shading (#B9A6E8) and one small crisp highlight, thick even dark-purple outline (#2A1050), subtle drop shadow baked into the outline only. Centered, front view, fills about 80 percent of the canvas, generous even padding. Fully transparent background, no backdrop shape, no circle or badge behind the icon, no text, no letters, no numbers, no watermark.",
+    "rarity": "Single rarity emblem for a Roblox game inventory. Faceted gemstone-crest shape, glossy, bold dark outline (#1A0B33), cel shaded with a bright rim light and a small sparkle. Centered, front view, fills about 80 percent of the canvas. Fully transparent background, no text, no letters, no numbers, no watermark.",
+    "frame": "Game UI card frame border for an inventory slot, front view, perfectly symmetric left-right and top-bottom. Rounded rectangle border about 7 percent of the width thick, polished beveled edge with inner and outer glow, small ornamental accents only in the four corners, straight plain edges between the corners. The entire inside of the frame is fully transparent and empty. Fully transparent background outside the frame. No text, no characters, no watermark.",
+    "background": "Wide game menu backdrop: deep space galaxy nebula in magenta, violet and indigo, soft glowing star dust, a few bright twinkling stars, a luminous haze band across the lower third, dreamy and vibrant like an anime gacha game lobby. Slightly darker towards the left and right edges so UI panels stay readable. No planets in the center, no characters, no text, no logos, no UI elements."
+  },
+  "assets": [
+    {"id": "icon-atk", "kind": "icon", "prompt": "a short broadsword pointing diagonally up-right, symbol for attack power"},
+    {"id": "icon-spd", "kind": "icon", "prompt": "a winged arrow with three speed streaks behind it, symbol for speed"},
+    {"id": "icon-rng", "kind": "icon", "prompt": "a crosshair target reticle with four ticks and an outer ring, symbol for attack range"},
+    {"id": "icon-unequip", "kind": "icon", "prompt": "a sword with a round minus badge in the lower right corner, symbol for unequip"},
+    {"id": "icon-sell", "kind": "icon", "prompt": "a small stack of three round coins with a curved arrow going out to the right, symbol for selling"},
+    {"id": "icon-feed", "kind": "icon", "prompt": "a glossy apple with a single leaf and a tiny sparkle, symbol for feeding a pet to level up"},
+    {"id": "icon-view", "kind": "icon", "prompt": "a wide open stylized eye, symbol for viewing details"},
+    {"id": "icon-search", "kind": "icon", "prompt": "a magnifying glass tilted to the lower right, symbol for search"},
+    {"id": "icon-close", "kind": "icon", "prompt": "a bold thick X made of two rounded bars, symbol for close"},
+    {"id": "icon-capacity", "kind": "icon", "prompt": "a rounded adventurer backpack with one front pocket and a buckle, symbol for inventory capacity"},
+    {"id": "icon-currency", "kind": "icon", "prompt": "a round gold coin with a raised four-pointed star stamped in the middle, shiny gold (#FFC83D) fill with orange shading (#E07B12) instead of the off-white fill, symbol for in-game currency"},
+    {"id": "rarity-common", "kind": "rarity", "prompt": "simple round-cut gem, grey (#9CA3AF) with light silver (#E5E7EB) highlights, one facet ring, the plainest of the set"},
+    {"id": "rarity-rare", "kind": "rarity", "prompt": "shield-shaped crest with a sapphire gem, blue (#2563EB) with light blue (#93C5FD) highlights, two small side points"},
+    {"id": "rarity-epic", "kind": "rarity", "prompt": "diamond-shaped amethyst crest, purple (#7E22CE) with lilac (#D8B4FE) highlights, small wings on both sides"},
+    {"id": "rarity-legendary", "kind": "rarity", "prompt": "crowned gold crest with an orange topaz gem, orange (#EA580C) and gold (#FDE68A) highlights, three crown points and radiant spikes"},
+    {"id": "rarity-secret", "kind": "rarity", "prompt": "dark ruby crest with a glowing red eye-shaped gem, crimson (#B91C1C) with pink-red (#FCA5A5) highlights, sharp horned silhouette, mysterious"},
+    {"id": "frame-common", "kind": "frame", "prompt": "grey and silver colors (#6B7280 border, #D1D5DB edge highlight), very subtle glow"},
+    {"id": "frame-rare", "kind": "frame", "prompt": "blue colors (#2563EB border, #93C5FD edge highlight), soft blue glow"},
+    {"id": "frame-epic", "kind": "frame", "prompt": "purple colors (#7E22CE border, #D8B4FE edge highlight), soft violet glow"},
+    {"id": "frame-legendary", "kind": "frame", "prompt": "orange and gold colors (#EA580C border, #FDE68A edge highlight), warm golden glow"},
+    {"id": "frame-secret", "kind": "frame", "prompt": "deep red colors (#B91C1C border, #FCA5A5 edge highlight), intense red glow"},
+    {"id": "bg-galaxy", "kind": "background", "prompt": "", "size": "2560x1440", "background": "opaque"}
+  ]
+}

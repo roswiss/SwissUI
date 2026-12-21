@@ -1,0 +1,39 @@
+.sui-mockup {
+  width: 100%;
+  height: 100%;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  isolation: isolate;
+}
+.sui-mockup .sui-part {
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  border: none;
+  overflow: hidden;
+  font: 600 16px/20px system-ui, sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.sui-mockup .sui-part:has(img) { padding: 0; }
+.sui-mockup .sui-part img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.sui-mockup button.sui-part { cursor: pointer; touch-action: manipulation; }
+.sui-mockup button.sui-part:hover { filter: brightness(1.12); }
+.sui-mockup button.sui-part:active { filter: brightness(0.85); }
+.sui-mockup button.sui-part:focus-visible { outline: 3px solid #4adee3; outline-offset: 2px; }
+
+/* Bei randfüllender Darstellung Aussparungen und Home-Indikator meiden. */
+.sui-safe {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+           env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}

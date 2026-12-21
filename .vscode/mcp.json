@@ -1,0 +1,1 @@
+{"servers":{"swissui-studio":{"type":"stdio","command":"python","args":["${workspaceFolder}/mcp_stdio.py"]}}}

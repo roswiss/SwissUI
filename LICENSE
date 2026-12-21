@@ -1,0 +1,60 @@
+SwissUI-Studio – Proprietäre Lizenz (Alle Rechte vorbehalten)
+Copyright (c) 2026 roswiss (SwissDeveloper). Alle Rechte vorbehalten.
+
+Diese Software, einschliesslich Quellcode, Dokumentation, Schemata, Grafiken,
+Vorlagen und aller zugehörigen Dateien (zusammen „die Software“), ist geistiges
+Eigentum des Rechteinhabers. Sie ist NICHT Open Source. Es wird keine Lizenz
+erteilt, ausser der unten ausdrücklich genannten.
+
+1. Erlaubte Nutzung
+   Die Software darf nur über den offiziellen Weg bezogen werden, d. h. aus dem
+   offiziellen Repository https://github.com/roswiss/SwissUI-Studio oder aus
+   einer anderen Quelle, die der Rechteinhaber ausdrücklich als offiziell
+   bezeichnet. Wer die Software so bezieht, darf sie unverändert für den eigenen
+   Gebrauch ausführen, insbesondere um Roblox-UIs für eigene Projekte zu
+   erstellen.
+
+2. Ohne vorherige schriftliche Zustimmung des Rechteinhabers ist verboten:
+   a) die Software zu verändern, zu erweitern, weiterzuentwickeln oder abgeleitete
+      Werke daraus zu erstellen;
+   b) die Software ganz oder teilweise zu kopieren, zu veröffentlichen, weiter-
+      zuverbreiten, zu verkaufen, zu vermieten, zu verleihen oder Dritten
+      zugänglich zu machen, auch in veränderter Form;
+   c) die Software zu forken, zu spiegeln (Mirror) oder in ein anderes
+      Repository, Paket oder Produkt zu übernehmen, soweit dies nicht durch
+      zwingendes Recht oder die Nutzungsbedingungen der Hosting-Plattform
+      erlaubt werden muss;
+   d) die Software über andere als die offiziellen Wege anzubieten oder
+      herunterladbar zu machen;
+   e) Urheberrechts-, Marken- oder Lizenzhinweise zu entfernen oder zu ändern.
+
+3. Beiträge
+   Änderungsvorschläge (z. B. Pull Requests) werden nur angenommen, wenn der
+   Rechteinhaber vorher zugestimmt hat. Mit dem Einreichen räumt die beitragende
+   Person dem Rechteinhaber das unbefristete, unentgeltliche Recht ein, den
+   Beitrag in der Software zu nutzen, zu ändern und zu verbreiten.
+
+4. Mit der Software erstellte Inhalte
+   Roblox-UIs, Dokumente und Exporte, die jemand mit einer rechtmässig bezogenen
+   Kopie für eigene Projekte erzeugt, gehören der Person, die sie erstellt hat.
+   Diese Lizenz schränkt deren Nutzung nicht ein.
+
+5. Zustimmung
+   Eine Zustimmung nach diesen Bedingungen ist nur gültig, wenn sie schriftlich
+   (auch per E-Mail oder GitHub-Nachricht) vom Rechteinhaber erteilt wurde.
+   Anfragen über https://github.com/roswiss.
+
+6. Beendigung
+   Bei einem Verstoss erlöschen alle Rechte aus dieser Lizenz automatisch. Alle
+   Kopien der Software sind dann zu löschen.
+
+7. Haftungsausschluss
+   DIE SOFTWARE WIRD OHNE MÄNGELGEWÄHR („AS IS“) UND OHNE JEGLICHE GEWÄHRLEISTUNG
+   BEREITGESTELLT. SOWEIT GESETZLICH ZULÄSSIG, HAFTET DER RECHTEINHABER NICHT
+   FÜR SCHÄDEN, DIE AUS DER NUTZUNG DER SOFTWARE ENTSTEHEN.
+
+8. Anwendbares Recht
+   Es gilt Schweizer Recht.
+
+Roblox ist eine Marke der Roblox Corporation. SwissUI-Studio steht in keiner
+Verbindung zur Roblox Corporation und wird von ihr nicht unterstützt.

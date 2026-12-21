@@ -1,0 +1,36 @@
+/* The viewport contains the editor overlay separately from the exportable .cv-host. */
+.cv-guide-layer{position:absolute;z-index:1;pointer-events:none}
+.cv-grid-mesh,.cv-grid-bands{position:absolute;inset:0;pointer-events:none}
+.cv-grid-mesh{background-image:linear-gradient(to right,currentColor 1px,transparent 1px),linear-gradient(to bottom,currentColor 1px,transparent 1px)}
+.cv-permanent-guide{position:absolute;pointer-events:none}
+.cv-permanent-guide.interactive{pointer-events:auto}
+.cv-permanent-guide[data-guide-axis=x]{top:0;bottom:0;width:7px;transform:translateX(-50%);cursor:ew-resize}
+.cv-permanent-guide[data-guide-axis=y]{left:0;right:0;height:7px;transform:translateY(-50%);cursor:ns-resize}
+.cv-permanent-guide::before{content:"";position:absolute;background:currentColor}
+.cv-permanent-guide[data-guide-axis=x]::before{top:0;bottom:0;width:1px;left:50%}
+.cv-permanent-guide[data-guide-axis=y]::before{left:0;right:0;height:1px;top:50%}
+.cv-permanent-guide.interactive:hover::before{box-shadow:0 0 0 1px currentColor}
+.cv-guide-ruler,.cv-guide-unit{position:absolute;left:0;top:0;z-index:4;background-color:var(--panel-2);color:#c7c7d5;overflow:hidden;font:10px/1.1 system-ui;font-variant-numeric:tabular-nums}
+.cv-guide-ruler.left{width:21px;height:100%;background-image:linear-gradient(to bottom,#636371 1px,transparent 1px);background-repeat:repeat-y;cursor:ew-resize}
+.cv-guide-ruler.top{height:21px;width:100%;background-image:linear-gradient(to right,#636371 1px,transparent 1px);background-repeat:repeat-x;cursor:ns-resize}
+.cv-guide-ruler span{position:absolute;pointer-events:none}
+.cv-guide-ruler.top span{padding-left:3px;bottom:0;height:16px;border-left:1px solid #8d8e9f}
+.cv-guide-ruler.left span{padding-top:3px;right:0;width:16px;writing-mode:vertical-rl;border-top:1px solid #8d8e9f}
+.cv-guide-unit{width:21px;height:21px;text-align:center;line-height:20px;color:var(--accent-2);cursor:default}
+.cv-guide-badge{position:absolute;z-index:5;background:#0079aa;color:white;padding:4px 8px;border-radius:5px;pointer-events:none;font-size:11px;font-variant-numeric:tabular-nums}
+.cv-guide-controls summary{display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;list-style:none}
+.cv-guide-controls:not([open]) summary svg{transform:rotate(-90deg)}
+.cv-guide-controls small{color:var(--cv-dim);font-size:11px;align-self:center}
+.cv-guide-controls summary small{margin-left:auto}
+.cv-guide-controls fieldset{padding:0;margin:0;border:0;min-width:0}
+.cv-guide-add,.cv-guide-ink{display:flex;gap:6px;align-items:center}
+.cv-guide-add{margin-top:12px}
+.cv-guide-add select{flex:1;min-width:0}
+.cv-app .cv-main .cv-guide-add button{flex:1;background-color:var(--selected);color:var(--selected-text);min-height:31px}
+.cv-guide-item{margin-top:10px;padding-top:10px;border-top:1px solid var(--cv-border)}
+.cv-guide-item strong{display:block;margin-bottom:6px;font-weight:550}
+.cv-guide-ink{margin-top:7px}
+.cv-guide-ink .cv-field{flex:1}
+.cv-guide-controls .cv-guide-ink input[type=color]{margin:0;width:31px;height:31px;cursor:pointer}
+.cv-guide-ink input[type=color]::-webkit-color-swatch{border:none;border-radius:4px}
+@media(pointer:coarse){.cv-permanent-guide[data-guide-axis=x]{width:13px}.cv-permanent-guide[data-guide-axis=y]{height:13px}}

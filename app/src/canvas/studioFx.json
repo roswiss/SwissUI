@@ -1,0 +1,362 @@
+{
+  "material": {
+    "title": "Material",
+    "fields": {
+      "preset": {
+        "label": "Oberfläche",
+        "default": "glass",
+        "choices": [
+          "glass",
+          "metal",
+          "fabric",
+          "plastic"
+        ]
+      },
+      "color": {
+        "label": "Tönung",
+        "default": "#A4D8FF"
+      },
+      "opacity": {
+        "label": "Deckkraft",
+        "default": 0.6,
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      "roughness": {
+        "label": "Rauheit",
+        "default": 0.32,
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      "light": {
+        "label": "Lichtwinkel",
+        "default": 135,
+        "min": 0,
+        "max": 360,
+        "step": 1
+      },
+      "blur": {
+        "label": "Unschärfe",
+        "default": 12,
+        "min": 0,
+        "max": 40,
+        "step": 1
+      }
+    }
+  },
+  "texture": {
+    "title": "Textur",
+    "fields": {
+      "pattern": {
+        "label": "Muster",
+        "default": "dots",
+        "choices": [
+          "dots",
+          "stripes",
+          "noise",
+          "grid",
+          "crosses",
+          "checker"
+        ]
+      },
+      "color": {
+        "label": "Farbe",
+        "default": "#FFFFFF"
+      },
+      "opacity": {
+        "label": "Deckkraft",
+        "default": 0.24,
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      "spacing": {
+        "label": "Abstand",
+        "default": 16,
+        "min": 3,
+        "max": 160,
+        "step": 1
+      },
+      "size": {
+        "label": "Stärke",
+        "default": 2,
+        "min": 1,
+        "max": 64,
+        "step": 1
+      },
+      "angle": {
+        "label": "Winkel",
+        "default": 0,
+        "min": -180,
+        "max": 180,
+        "step": 1
+      },
+      "seed": {
+        "label": "Zufallswert",
+        "default": 37,
+        "min": 0,
+        "max": 65535,
+        "step": 1
+      }
+    }
+  },
+  "particles": {
+    "title": "Partikel",
+    "fields": {
+      "preset": {
+        "label": "Typ",
+        "default": "snow",
+        "choices": [
+          "snow",
+          "sparks",
+          "leaves",
+          "glitter"
+        ]
+      },
+      "color": {
+        "label": "Farbe",
+        "default": "#FFFFFF"
+      },
+      "count": {
+        "label": "Anzahl",
+        "default": 60,
+        "min": 1,
+        "max": 500,
+        "step": 1
+      },
+      "size": {
+        "label": "Grösse",
+        "default": 4,
+        "min": 1,
+        "max": 64,
+        "step": 1
+      },
+      "speed": {
+        "label": "Tempo",
+        "default": 1,
+        "min": 0,
+        "max": 5,
+        "step": 0.05
+      },
+      "wind": {
+        "label": "Wind",
+        "default": 0.15,
+        "min": -2,
+        "max": 2,
+        "step": 0.01
+      },
+      "seed": {
+        "label": "Zufallswert",
+        "default": 37,
+        "min": 0,
+        "max": 65535,
+        "step": 1
+      },
+      "opacity": {
+        "label": "Deckkraft",
+        "default": 0.85,
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    }
+  },
+  "model": {
+    "title": "3D-Vorschau",
+    "fields": {
+      "model": {
+        "label": "Modell",
+        "default": "vehicle",
+        "choices": [
+          "avatar",
+          "vehicle",
+          "item",
+          "custom"
+        ]
+      },
+      "color": {
+        "label": "Lack",
+        "default": "#F76043"
+      },
+      "accent": {
+        "label": "Akzent",
+        "default": "#FFE498"
+      },
+      "yaw": {
+        "label": "Drehung",
+        "default": -32,
+        "min": -360,
+        "max": 360,
+        "step": 1
+      },
+      "pitch": {
+        "label": "Neigung",
+        "default": 17,
+        "min": -75,
+        "max": 75,
+        "step": 1
+      },
+      "zoom": {
+        "label": "Zoom",
+        "default": 1,
+        "min": 0.1,
+        "max": 3,
+        "step": 0.01
+      },
+      "spin": {
+        "label": "Rotation °/s",
+        "default": 12,
+        "min": -180,
+        "max": 180,
+        "step": 1
+      },
+      "drag": {
+        "label": "Mit Maus drehen",
+        "default": true
+      },
+      "animationId": {"label":"Roblox AnimationId","default":""},
+      "clip": {"label":"Animation","default":0,"min":0,"max":31,"step":1},
+      "playing": {"label":"Abspielen","default":true},
+      "loop": {"label":"Wiederholen","default":true},
+      "speed": {"label":"Tempo","default":1,"min":0.05,"max":4,"step":0.05},
+      "startMs": {"label":"Start (ms)","default":0,"min":0,"max":120000,"step":1}
+    }
+  },
+  "chart": {
+    "title": "Diagramm",
+    "fields": {
+      "type": {
+        "label": "Darstellung",
+        "default": "bars",
+        "choices": [
+          "bars",
+          "line",
+          "progress",
+          "ring"
+        ]
+      },
+      "values": {
+        "label": "Werte",
+        "default": [
+          18,
+          38,
+          66,
+          32,
+          58,
+          85,
+          73
+        ]
+      },
+      "labels": {
+        "label": "Beschriftung",
+        "default": []
+      },
+      "max": {
+        "label": "Maximum",
+        "default": 100,
+        "min": 1,
+        "max": 1000000,
+        "step": 1
+      },
+      "color": {
+        "label": "Farbe",
+        "default": "#55E8BF"
+      },
+      "track": {
+        "label": "Hintergrund",
+        "default": "#334364"
+      },
+      "stroke": {
+        "label": "Stärke",
+        "default": 9,
+        "min": 1,
+        "max": 120,
+        "step": 1
+      },
+      "duration": {
+        "label": "Dauer in ms",
+        "default": 900,
+        "min": 0,
+        "max": 30000,
+        "step": 1
+      },
+      "interactive": {
+        "label": "Werte anzeigen",
+        "default": true
+      }
+    }
+  },
+  "timeline": {
+    "title": "Animation",
+    "fields": {
+      "frames": {
+        "label": "Keyframes",
+        "default": [
+          {
+            "ms": 0,
+            "y": 16,
+            "opacity": 0
+          },
+          {
+            "ms": 800,
+            "y": 0,
+            "opacity": 1
+          }
+        ]
+      },
+      "curve": {
+        "label": "Bézierkurve",
+        "default": [
+          0.22,
+          0.85,
+          0.21,
+          1
+        ]
+      },
+      "loop": {
+        "label": "Wiederholen",
+        "default": false
+      },
+      "alternate": {
+        "label": "Hin und zurück",
+        "default": false
+      }
+    }
+  },
+  "sound": {
+    "title": "Klang",
+    "fields": {
+      "preset": {
+        "label": "Klangfarbe",
+        "default": "soft",
+        "choices": [
+          "soft",
+          "arcade",
+          "bell",
+          "wood"
+        ]
+      },
+      "volume": {
+        "label": "Lautstärke",
+        "default": 0.24,
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      "hover": {
+        "label": "Hover",
+        "default": true
+      },
+      "click": {
+        "label": "Klick",
+        "default": true
+      },
+      "menu": {
+        "label": "Menüwechsel",
+        "default": true
+      }
+    }
+  }
+}

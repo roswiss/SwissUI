@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Roblox UI Renderer – Prototyp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Fredoka:wght@300..700&family=Luckiest+Guy&family=Bangers&family=Nunito:wght@200..1000&family=Oswald:wght@200..700&family=Ubuntu:wght@400;500;700&family=Titillium+Web:wght@400;600;700;900&family=Source+Sans+3:wght@200..900&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #2b2d31; overflow: hidden; }
+  /* Neutraler Hintergrund statt Studio-Himmel; im Diff maskiert */
+  #viewport { position: relative; overflow: hidden; background: #7d8aa0; }
+  .rui { position: absolute; box-sizing: border-box; display: flex; }
+  .rui > span { display: block; flex: none; }
+  .rui > span.txt { display: grid; }
+  .txLeft { justify-content: flex-start; } .txCenter { justify-content: center; } .txRight { justify-content: flex-end; }
+  .tyTop { align-items: flex-start; } .tyCenter { align-items: center; } .tyBottom { align-items: flex-end; }
+  .stroke { pointer-events: none; }
+  .scrollbar { pointer-events: none; }
+  /* CoreGui-Sperrzonen (Play-Vorschau): schlichte Platzhalter, keine Roblox-Texturen */
+  .zone { pointer-events: none; z-index: 1000; align-items: flex-start; justify-content: flex-start; font: 600 10px/1.2 sans-serif; color: #fff; padding: 3px 5px; overflow: hidden; }
+  .zone > span { text-shadow: 0 1px 2px #000; }
+  .zone-reserved { background: rgba(239, 68, 68, 0.18); outline: 1px dashed rgba(239, 68, 68, 0.9); outline-offset: -1px; }
+  .zone-button { background: rgba(18, 18, 21, 0.8); align-items: center; justify-content: center; }
+  .zone-button > span { display: none; }
+  .zone-optional { background: rgba(245, 158, 11, 0.10); outline: 1px dashed rgba(245, 158, 11, 0.8); outline-offset: -1px; }
+</style>
+</head>
+<body>
+<div id="viewport"></div>
+<script src="doc.js"></script>
+<script>if (new URLSearchParams(location.search).get("bg") === "none") document.write('<style>#viewport{background:transparent!important}html,body{background:transparent!important}</style>');</script>
+<script src="font-metrics.js"></script>
+<script src="../e2e/calibration/render-cal.js"></script>
+<script src="studio-fx.js"></script>
+<script src="renderer.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const W = +(q.get("w") || innerWidth), H = +(q.get("h") || innerHeight);
+  const vp = document.getElementById("viewport");
+  vp.style.width = W + "px"; vp.style.height = H + "px";
+  document.fonts.ready.then(() => {
+    RobloxUIRenderer.render(window.RUI_DOC, vp, { fxTimeMs: q.has("fxTime") ? +q.get("fxTime") : undefined, editSources: q.get("sources") === "1", width: W, height: H, insetTop: +(q.get("inset") || 0), useFontMetrics: q.get("metrics") !== "0", theme: q.get("theme") || null, preferredInput: q.get("input") || "KeyboardAndMouse", pressIds: q.get("press") ? q.get("press").split(",") : null, play: q.get("play") === "1", notch: +(q.get("notch") || 0), touch: q.get("input") === "Touch", zones: q.get("zones") === "1" });
+    // Textmessung nach dem Zeichnen nochmal, sobald Fonts sicher geladen sind
+    const weights = new Set([400, 500, 800]);
+    Object.values(window.RUI_RENDER_CAL || {}).forEach((c) => c.weight && weights.add(c.weight));
+    Promise.all([...weights].flatMap((w) => [document.fonts.load(`${w} 36px Montserrat`), document.fonts.load(`${Math.min(w, 700)} 36px Fredoka`)])).then(() => {
+      RobloxUIRenderer.render(window.RUI_DOC, vp, { fxTimeMs: q.has("fxTime") ? +q.get("fxTime") : undefined, editSources: q.get("sources") === "1", width: W, height: H, insetTop: +(q.get("inset") || 0), useFontMetrics: q.get("metrics") !== "0", theme: q.get("theme") || null, preferredInput: q.get("input") || "KeyboardAndMouse", pressIds: q.get("press") ? q.get("press").split(",") : null, play: q.get("play") === "1", notch: +(q.get("notch") || 0), touch: q.get("input") === "Touch", zones: q.get("zones") === "1" });
+      window.__ready = true;
+    });
+  });
+</script>
+</body>
+</html>

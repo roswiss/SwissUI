@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/roswiss/SwissUI-Studio/schema/rui.project.schema.json",
+  "title": "SwissUI-Studio Spielprojekt (rui.project.json)",
+  "description": "Liegt im Wurzelordner eines Spielprojekts (z. B. Rojo). Sagt dem Tool, wohin Exporte gehen und mit welchen Optionen.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "exportDir"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "exportDir": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Zielordner fuer Exporte, relativ zum Projekt, z. B. src/client/UI. Jede UI bekommt dort einen Unterordner."
+    },
+    "packages": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Luau-Ausdruck fuer den Ordner mit React und ReactRoblox. Standard: ReplicatedStorage.Packages."
+    },
+    "assetMap": {
+      "type": "string",
+      "description": "JSON-Datei (relativ zum Projekt) mit Asset-ID -> rbxassetid://..."
+    },
+    "debugIds": {
+      "type": "boolean",
+      "description": "rui_id-Attribute fuer Messungen setzen"
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "UI-Dokumente fuer rui watch, relativ zum Projekt oder absolut"
+    },
+    "runtime": {
+      "enum": [
+        "embedded",
+        "package"
+      ],
+      "description": "embedded (Standard): Runtime.luau pro UI kopiert. package: Wally-Paket roswiss/swissui-runtime als Packages.SwissUIRuntime."
+    },
+    "bindingDir": {
+      "type": "string",
+      "description": "Ordner fuer Anbindungs-Geruest (rui binding), relativ zum Projekt. Standard: exportDir."
+    },
+    "bindingTemplate": {
+      "type": "string",
+      "description": "Eigene Vorlage fuer rui binding (relativ zum Projekt). Platzhalter: {{Module}}, {{RequirePath}}, {{Props}}, {{Signals}}."
+    },
+    "design": {
+      "type": "string",
+      "pattern": "\\.design\\.json$",
+      "description": "Design-Datei des Spiels (relativ zum Projekt, z. B. design/meinspiel.design.json): Ziel von rui design extract --into. Der Export legt daneben das Modul _Design an."
+    },
+    "policy": {
+      "description": "Regel-Pruefungen P1-P7 (rui validate --policy --into <projekt>): einzelne Regeln mit Begruendung abschalten. Die Abschaltung steht im Bericht.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "disable": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rule",
+              "reason"
+            ],
+            "properties": {
+              "rule": {
+                "enum": [
+                  "P1",
+                  "P2",
+                  "P3",
+                  "P4",
+                  "P5",
+                  "P6",
+                  "P7"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 10
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

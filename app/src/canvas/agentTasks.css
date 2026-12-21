@@ -1,0 +1,38 @@
+.sui-agents {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0,1fr);
+  margin: 16px 0;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  color: #edeef3;
+  font: 12px/1.4 Inter, system-ui, sans-serif;
+}
+.sui-agents *, .sui-agents { box-sizing: border-box; }
+.sui-agents .sa-head,.sui-agents .sa-row,.sui-agents button { display: flex; align-items: center; min-width: 0; gap: 4px; }
+.sui-agents .sa-head strong { flex: 1; }
+.sui-agents .sa-head > svg { color: var(--accent-2); }
+.sui-agents :is(p,small,label,code) { color: var(--dim); font-size: 11px; margin: 0; overflow-wrap: anywhere; }
+.sui-agents button {
+  background: transparent; color: #d3d4df; cursor: pointer; border: 0;
+  border-radius: 5px; padding: 5px; justify-content: center; font: inherit;
+}
+.sui-agents button:disabled { opacity: .4; cursor: default; }
+.cv-app .cv-main .sui-agents button svg.lucide { width: 14px; height: 14px; }
+.sui-agents .sa-card { border: 1px solid var(--control-hover); padding: 4px; border-radius: 7px; background: var(--panel-2); min-width: 0; }
+.sui-agents .sa-toggle { flex: 1; justify-content: start; }
+.sui-agents .sa-toggle i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.sui-agents .sa-toggle b, .sui-agents .sa-id span { min-width: 0; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.sui-agents .sa-toggle small { margin-left: auto; color: var(--accent-2); }
+.sui-agents .sa-fields { display: grid; grid-template-columns: minmax(0,1fr); gap: 7px; padding: 5px; }
+.sui-agents .sa-identity { display: grid; grid-template-columns: minmax(0,1fr) 38px; gap: 6px; }
+.sui-agents .sa-identity input[type=color] { height: 31px; padding: 2px; cursor: pointer; }
+.sui-agents .sa-fields :is(input,textarea) {
+  display: block; width: 100%; min-width: 0; font: 12px/1.4 Inter,system-ui,sans-serif;
+  margin-top: 3px; padding: 6px; color: #f3f3fa; background: var(--panel-2);
+  border: 1px solid var(--line-strong); border-radius: 5px; resize: vertical;
+}
+.sui-agents .sa-assign,.sui-agents .sa-id { background: var(--line); font-size: 11px; }
+.sui-agents .sa-id { justify-content: space-between; }
+.sui-agents .sa-copy,.sui-agents .sa-head button { background: var(--selected); color: var(--selected-text); padding: 7px; }
+.sui-agents .sa-warning { color: #ffd298; padding: 3px 5px; }

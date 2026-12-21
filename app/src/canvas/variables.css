@@ -1,0 +1,86 @@
+.sui-vars {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-content: start;
+  min-width: 0;
+  background: var(--panel);
+  color: var(--text);
+  color-scheme: dark;
+  font: 12px/1.4 Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.sui-vars * { box-sizing: border-box; min-width: 0; }
+.sui-vars .sv-group { padding: 11px 10px; border-bottom: 1px solid var(--line); }
+.sui-vars div.sv-group, .sui-vars .sv-form, .sui-vars .sv-target {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 6px;
+}
+.sui-vars .sv-row { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.sui-vars .sv-target, .sui-vars .sv-form {
+  padding: 8px;
+  background: var(--panel-2);
+  border-radius: 7px;
+}
+.sui-vars label { color: var(--dim); overflow-wrap: anywhere; }
+.sui-vars small { font: 11px/1.4 Inter,system-ui,sans-serif; color: var(--dim); }
+.sui-vars summary, .sui-vars strong { font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+.sui-vars summary { cursor: pointer; }
+.sui-vars summary::marker { color: var(--dim); }
+.sui-vars details > small { display: block; margin-top: 6px; }
+.sui-vars button, .sui-vars select, .sui-vars input {
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  min-height: 26px;
+  background: var(--panel-2);
+  color: inherit;
+  font: inherit;
+}
+.sui-vars input:not([type="checkbox"]):not([type="color"]) { width: 100%; }
+.sui-vars input[type="color"] { flex: 0 0 29px; padding: 1px 3px; cursor: pointer; }
+.sui-vars input[type="checkbox"] { accent-color:var(--accent-2); }
+.sui-vars select { max-width: 100%; font-size: 11px; flex: 0 0 auto; }
+.sui-vars button, .sui-vars select { cursor: pointer; }
+.sui-vars button:disabled { cursor: default; opacity: .55; }
+.sui-vars .sv-row .sv-add { background: transparent; font-size: 18px; padding: 0; width: 26px; }
+.sui-vars button:hover:enabled { border-color: var(--accent-2); }
+.sui-vars :is(input, button, select, summary):focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+.sui-vars .sv-form button { flex: 1; font-size: 11px; padding: 3px; }
+.sui-vars button.sv-primary { background: var(--accent-2); color: var(--rail); font-weight: 600; }
+.sui-vars .sv-color {
+  display: grid;
+  grid-template-columns: 24px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+.sui-vars .sv-color:hover { background: var(--panel-2); }
+.sui-vars .sv-color[data-active="true"] { background: var(--selected); }
+.sui-vars .sv-color .sv-swatch {
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: 1px solid #ffffff30;
+  opacity: 1;
+}
+.sui-vars .sv-swatch:hover:enabled { outline: 1px solid var(--accent-2); outline-offset: 2px; }
+.sui-vars .sv-color .sv-link {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 1px 2px;
+  opacity: 1;
+}
+.sui-vars .sv-bound, .sui-vars .sv-link:hover:enabled { color: var(--selected-text); }
+.sui-vars .sv-item { display:grid; grid-template-columns:minmax(0,1fr); padding: 6px 0 0 12px; }
+.sui-vars span, .sui-vars .sv-item small, .sui-vars .sv-link small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

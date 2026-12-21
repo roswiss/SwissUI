@@ -1,0 +1,147 @@
+{
+  "frame-common": {
+    "keyedFallback": false,
+    "sizes": {
+      "512": {
+        "file": "frame-common@512.png",
+        "SliceCenter": {
+          "$type": "Rect",
+          "value": [
+            80,
+            80,
+            432,
+            432
+          ]
+        }
+      },
+      "256": {
+        "file": "frame-common@256.png",
+        "SliceCenter": {
+          "$type": "Rect",
+          "value": [
+            40,
+            40,
+            216,
+            216
+          ]
+        }
+      }
+    }
+  },
+  "frame-rare": {
+    "keyedFallback": false,
+    "sizes": {
+      "512": {
+        "file": "frame-rare@512.png",
+        "SliceCenter": {
+          "$type": "Rect",
+          "value": [
+            91,
+            91,
+            421,
+            421
+          ]
+        }
+      },
+      "256": {
+        "file": "frame-rare@256.png",
+        "SliceCenter": {
+          "$type": "Rect",
+          "value": [
+            46,
+            46,
+            210,
+            210
+          ]
+        }
+      }
+    }
+  },
+  "frame-epic": {
+    "keyedFallback": false,
+    "sizes": {
+      "512": {
+        "file": "frame-epic@512.png",
+        "SliceCenter": {
+          "$type": "Rect",
+          "value": [
+            97,
+            97,
+            415,
+            415
+          ]
+        }
+      },
+      "256": {
+        "file": "frame-epic@256.png",
+        "SliceCenter": {
+          "$type": "Rect",
+          "value": [
+            49,
+            49,
+            207,
+            207
+          ]
+        }
+      }
+    }
+  },
+  "frame-legendary": {
+    "keyedFallback": false,
+    "sizes": {
+      "512": {
+        "file": "frame-legendary@512.png",
+        "SliceCenter": {
+          "$type": "Rect",
+          "value": [
+            101,
+            101,
+            411,
+            411
+          ]
+        }
+      },
+      "256": {
+        "file": "frame-legendary@256.png",
+        "SliceCenter": {
+          "$type": "Rect",
+          "value": [
+            51,
+            51,
+            205,
+            205
+          ]
+        }
+      }
+    }
+  },
+  "frame-secret": {
+    "keyedFallback": false,
+    "sizes": {
+      "512": {
+        "file": "frame-secret@512.png",
+        "SliceCenter": {
+          "$type": "Rect",
+          "value": [
+            105,
+            105,
+            407,
+            407
+          ]
+        }
+      },
+      "256": {
+        "file": "frame-secret@256.png",
+        "SliceCenter": {
+          "$type": "Rect",
+          "value": [
+            53,
+            53,
+            203,
+            203
+          ]
+        }
+      }
+    }
+  }
+}

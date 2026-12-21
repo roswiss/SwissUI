@@ -1,0 +1,1542 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-roblox-ui-studio.local/schema/roblox-ui-document/v1.json",
+  "title": "Roblox UI Document",
+  "description": "Single Source of Truth fuer generierte Roblox-UIs (schemaVersion 1, Entwurf 2026-12-07). Struktur hier, Klassen-/Property-Gueltigkeit ueber die Roblox API Registry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "target",
+    "meta",
+    "root"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "target": {
+      "const": "roblox"
+    },
+    "meta": {
+      "$ref": "#/$defs/Meta"
+    },
+    "features": {
+      "description": "Alle verwendeten Beta-/Early-Access-Features. Nicht deklarierte Nutzung ist ein Validierungsfehler (Regel V5).",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/FeatureFlag"
+      },
+      "uniqueItems": true
+    },
+    "root": {
+      "$ref": "#/$defs/Node"
+    },
+    "stylesheets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/StyleSheet"
+      }
+    },
+    "themes": {
+      "$ref": "#/$defs/ThemeSet"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Asset"
+      }
+    },
+    "state": {
+      "$ref": "#/$defs/StateModel"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Action"
+      }
+    },
+    "animations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Animation"
+      }
+    },
+    "extensions": {
+      "description": "Namespaced Zusatzdaten fuer Tools (z. B. Editor-Layout). Exporter ignorieren sie.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$"
+      }
+    }
+  },
+  "$defs": {
+    "Id": {
+      "description": "Dokumentweit eindeutige, stabile ID (kebab-case). Grundlage fuer Diffs, Refs und deterministische Exporte.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "Identifier": {
+      "description": "Roblox-Bezeichner (Property-, Token-, Attribut-, Enum-Namen).",
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+    },
+    "InstanceName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "Tag": {
+      "description": "CollectionService-Tag, im Selector als .Tag angesprochen.",
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_-]*$"
+    },
+    "Meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "apiVersion": {
+          "description": "Version des Roblox API Dumps, gegen den das Dokument validiert wurde (z. B. Studio-Versions-Hash).",
+          "type": "string"
+        },
+        "generator": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "defaultLocale": {
+          "type": "string",
+          "pattern": "^[a-z]{2}(-[a-z]{2})?$"
+        },
+        "designViewport": {
+          "description": "Referenzaufloesung fuer Preview und Pixel-Diff.",
+          "$ref": "#/$defs/Vector2Value"
+        }
+      }
+    },
+    "FeatureFlag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "status": {
+          "enum": [
+            "stable",
+            "beta",
+            "studioBeta",
+            "earlyAccess",
+            "deprecated"
+          ]
+        },
+        "since": {
+          "type": "string",
+          "format": "date"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "Value": {
+      "description": "Jeder Property-, Attribut- oder Token-Wert.",
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/TypedValue"
+        },
+        {
+          "$ref": "#/$defs/TokenRef"
+        },
+        {
+          "$ref": "#/$defs/StateRef"
+        }
+      ]
+    },
+    "StyleValue": {
+      "description": "Werte in StyleRules und Tokens: keine State-Bindings.",
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/TypedValue"
+        },
+        {
+          "$ref": "#/$defs/TokenRef"
+        }
+      ]
+    },
+    "TokenRef": {
+      "description": "Verweis auf ein Token/Theme-Attribut. Export: String \"$Name\".",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$token"
+      ],
+      "properties": {
+        "$token": {
+          "$ref": "#/$defs/Identifier"
+        }
+      }
+    },
+    "StateRef": {
+      "description": "Bindung an eine State-Variable (React Luau: State/Binding; native: Script-Update).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$state"
+      ],
+      "properties": {
+        "$state": {
+          "$ref": "#/$defs/StatePath"
+        },
+        "map": {
+          "$ref": "#/$defs/ValueMap"
+        },
+        "format": {
+          "description": "Text-Template, {value} wird ersetzt (z. B. \"{value} Coins\"). Zahlen werden ohne Format mit tostring exportiert.",
+          "type": "string"
+        }
+      }
+    },
+    "ValueMap": {
+      "description": "Abbildung eines State-Werts auf einen Property-Wert (z. B. bool -> Color3).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cases"
+      ],
+      "properties": {
+        "cases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "when",
+              "value"
+            ],
+            "properties": {
+              "when": {
+                "type": [
+                  "boolean",
+                  "number",
+                  "string"
+                ]
+              },
+              "value": {
+                "$ref": "#/$defs/StyleValue"
+              }
+            }
+          }
+        },
+        "default": {
+          "$ref": "#/$defs/StyleValue"
+        }
+      }
+    },
+    "TypedValue": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/UDimValue"
+        },
+        {
+          "$ref": "#/$defs/UDim2Value"
+        },
+        {
+          "$ref": "#/$defs/Vector2Value"
+        },
+        {
+          "$ref": "#/$defs/Vector3Value"
+        },
+        {
+          "$ref": "#/$defs/CFrameValue"
+        },
+        {
+          "$ref": "#/$defs/Color3Value"
+        },
+        {
+          "$ref": "#/$defs/ColorSequenceValue"
+        },
+        {
+          "$ref": "#/$defs/NumberSequenceValue"
+        },
+        {
+          "$ref": "#/$defs/NumberRangeValue"
+        },
+        {
+          "$ref": "#/$defs/RectValue"
+        },
+        {
+          "$ref": "#/$defs/FontValue"
+        },
+        {
+          "$ref": "#/$defs/EnumValue"
+        },
+        {
+          "$ref": "#/$defs/ContentValue"
+        },
+        {
+          "$ref": "#/$defs/RefValue"
+        },
+        {
+          "$ref": "#/$defs/TweenInfoValue"
+        },
+        {
+          "$ref": "#/$defs/LocalizedStringValue"
+        }
+      ]
+    },
+    "UDimValue": {
+      "description": "[scale, offset]",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$type",
+        "value"
+      ],
+      "properties": {
+        "$type": {
+          "const": "UDim"
+        },
+        "value": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "UDim2Value": {
+      "description": "[xScale, xOffset, yScale, yOffset]",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$type",
+        "value"
+      ],
+      "properties": {
+        "$type": {
+          "const": "UDim2"
+        },
+        "value": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4
+        }
+      }
+    },
+    "Vector2Value": {
+      "description": "[x, y]",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$type",
+        "value"
+      ],
+      "properties": {
+        "$type": {
+          "const": "Vector2"
+        },
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "Vector3Value": {
+      "description": "[x, y, z]",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$type",
+        "value"
+      ],
+      "properties": {
+        "$type": {
+          "const": "Vector3"
+        },
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "CFrameValue": {
+      "description": "[x, y, z, R00, R01, R02, R10, R11, R12, R20, R21, R22] wie CFrame.new mit 12 Komponenten (ViewportFrame-Kameras).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$type",
+        "value"
+      ],
+      "properties": {
+        "$type": {
+          "const": "CFrame"
+        },
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 12,
+          "maxItems": 12
+        }
+      }
+    },
+    "Color3Value": {
+      "description": "Kanonisch als Hex (sRGB, 8 Bit pro Kanal), Export: Color3.fromHex.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$type",
+        "value"
+      ],
+      "properties": {
+        "$type": {
+          "const": "Color3"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        }
+      }
+    },
+    "ColorKeypoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time",
+        "color"
+      ],
+      "properties": {
+        "time": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "color": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^#[0-9A-F]{6}$"
+            },
+            {
+              "$ref": "#/$defs/TokenRef"
+            }
+          ]
+        }
+      }
+    },
+    "ColorSequenceValue": {
+      "description": "Keypoints aufsteigend nach time, erster bei 0, letzter bei 1 (Regel V7). Max. 20 Keypoints.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$type",
+        "keypoints"
+      ],
+      "properties": {
+        "$type": {
+          "const": "ColorSequence"
+        },
+        "keypoints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ColorKeypoint"
+          },
+          "minItems": 2,
+          "maxItems": 20
+        }
+      }
+    },
+    "NumberSequenceValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$type",
+        "keypoints"
+      ],
+      "properties": {
+        "$type": {
+          "const": "NumberSequence"
+        },
+        "keypoints": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "time",
+              "value"
+            ],
+            "properties": {
+              "time": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "value": {
+                "type": "number"
+              },
+              "envelope": {
+                "type": "number",
+                "minimum": 0,
+                "default": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "NumberRangeValue": {
+      "description": "[min, max]",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$type",
+        "value"
+      ],
+      "properties": {
+        "$type": {
+          "const": "NumberRange"
+        },
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "RectValue": {
+      "description": "[minX, minY, maxX, maxY] (z. B. SliceCenter)",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$type",
+        "value"
+      ],
+      "properties": {
+        "$type": {
+          "const": "Rect"
+        },
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      }
+    },
+    "FontValue": {
+      "description": "Entspricht Font.new(family, weight, style). family ist rbxasset://fonts/families/*.json oder ein Asset-Verweis.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$type",
+        "family"
+      ],
+      "properties": {
+        "$type": {
+          "const": "Font"
+        },
+        "family": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^(rbxasset://fonts/families/[A-Za-z0-9_]+\\.json|rbxassetid://[0-9]+)$"
+            },
+            {
+              "$ref": "#/$defs/AssetRef"
+            }
+          ]
+        },
+        "weight": {
+          "enum": [
+            "Thin",
+            "ExtraLight",
+            "Light",
+            "Regular",
+            "Medium",
+            "SemiBold",
+            "Bold",
+            "ExtraBold",
+            "Heavy"
+          ],
+          "default": "Regular"
+        },
+        "style": {
+          "enum": [
+            "Normal",
+            "Italic"
+          ],
+          "default": "Normal"
+        }
+      }
+    },
+    "EnumValue": {
+      "description": "Enum.<enum>.<value>. Existenz von enum/value prueft die API Registry (Regel V3).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$type",
+        "enum",
+        "value"
+      ],
+      "properties": {
+        "$type": {
+          "const": "Enum"
+        },
+        "enum": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "value": {
+          "$ref": "#/$defs/Identifier"
+        }
+      }
+    },
+    "ContentValue": {
+      "description": "Fuer ContentId-Properties (Image) und Content-Properties (ImageContent, TextureContent). Entweder Verweis auf ein Dokument-Asset (bevorzugt) oder feste URI.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$type"
+      ],
+      "properties": {
+        "$type": {
+          "const": "Content"
+        },
+        "asset": {
+          "$ref": "#/$defs/Id"
+        },
+        "uri": {
+          "type": "string",
+          "pattern": "^(rbxassetid://[0-9]+|rbxasset://.+|rbxthumb://.+)$"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "asset"
+          ]
+        },
+        {
+          "required": [
+            "uri"
+          ]
+        }
+      ]
+    },
+    "AssetRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asset"
+      ],
+      "properties": {
+        "asset": {
+          "$ref": "#/$defs/Id"
+        }
+      }
+    },
+    "RefValue": {
+      "description": "Instance-Referenz auf einen Knoten (z. B. NextSelectionDown, ObjectValue.Value).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$type",
+        "node"
+      ],
+      "properties": {
+        "$type": {
+          "const": "Ref"
+        },
+        "node": {
+          "$ref": "#/$defs/Id"
+        }
+      }
+    },
+    "TweenInfoValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$type",
+        "time"
+      ],
+      "properties": {
+        "$type": {
+          "const": "TweenInfo"
+        },
+        "time": {
+          "type": "number",
+          "minimum": 0
+        },
+        "easingStyle": {
+          "type": "string",
+          "default": "Quad"
+        },
+        "easingDirection": {
+          "enum": [
+            "In",
+            "Out",
+            "InOut"
+          ],
+          "default": "Out"
+        },
+        "repeatCount": {
+          "type": "integer",
+          "minimum": -1,
+          "default": 0
+        },
+        "reverses": {
+          "type": "boolean",
+          "default": false
+        },
+        "delayTime": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    "LocalizedStringValue": {
+      "description": "Text mit Lokalisierungsschluessel. Export: Text = source, Eintrag in LocalizationTable.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$type",
+        "key",
+        "source"
+      ],
+      "properties": {
+        "$type": {
+          "const": "LocalizedString"
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.]+$"
+        },
+        "source": {
+          "type": "string"
+        },
+        "translations": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z]{2}(-[a-z]{2})?$"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "PropertyMap": {
+      "description": "PascalCase-Property-Namen der Klasse. Ob Property zur Klasse passt und Typ stimmt, prueft die API Registry (Regel V2).",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/Identifier"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Value"
+      }
+    },
+    "StylePropertyMap": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/Identifier"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/StyleValue"
+      }
+    },
+    "AttributeMap": {
+      "description": "Instance-Attribute (SetAttribute). Nur von Roblox-Attributen unterstuetzte Typen.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/Identifier"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/StyleValue"
+      }
+    },
+    "Node": {
+      "description": "Eine Roblox-Instance im UI-Baum.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "className",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "className": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "name": {
+          "$ref": "#/$defs/InstanceName"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Tag"
+          },
+          "uniqueItems": true
+        },
+        "properties": {
+          "$ref": "#/$defs/PropertyMap"
+        },
+        "attributes": {
+          "$ref": "#/$defs/AttributeMap"
+        },
+        "conditions": {
+          "description": "Nur bei className StyleQuery: Bedingungen, ausgewertet gegen den Parent.",
+          "$ref": "#/$defs/StyleQueryConditions"
+        },
+        "styleLink": {
+          "description": "Haengt ein StyleSheet an diesen Knoten (Export: StyleLink-Child mit StyleSheet-Property). Ueblich auf ScreenGui.",
+          "$ref": "#/$defs/Id"
+        },
+        "events": {
+          "description": "Event-Name -> Action-IDs in Ausfuehrungsreihenfolge.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Id"
+            },
+            "minItems": 1
+          }
+        },
+        "component": {
+          "description": "Optional: Knoten ist Instanz einer Komponente (React-Luau-Export als eigene Komponente).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Za-z0-9]*$"
+            },
+            "variant": {
+              "type": "string"
+            },
+            "props": {
+              "type": "object"
+            }
+          }
+        },
+        "repeat": {
+          "description": "Optional: Knoten wird pro Eintrag einer State-Liste wiederholt (z. B. Shop-Items).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "$state",
+            "as"
+          ],
+          "properties": {
+            "$state": {
+              "$ref": "#/$defs/Identifier"
+            },
+            "as": {
+              "$ref": "#/$defs/Identifier"
+            },
+            "key": {
+              "type": "string"
+            }
+          }
+        },
+        "editor": {
+          "description": "Nur Editor-Metadaten (gesperrt, ausgeblendet, Notiz). Kein Einfluss auf Exporte.",
+          "type": "object",
+          "properties": {
+            "locked": {
+              "type": "boolean"
+            },
+            "hidden": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Node"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "className": {
+                "const": "StyleQuery"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "conditions"
+            ],
+            "properties": {
+              "children": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "conditions"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "StyleQueryConditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "MinSize": {
+          "$ref": "#/$defs/Vector2Value"
+        },
+        "MaxSize": {
+          "$ref": "#/$defs/Vector2Value"
+        },
+        "AspectRatioRange": {
+          "$ref": "#/$defs/NumberRangeValue"
+        },
+        "PreferredInput": {
+          "$ref": "#/$defs/EnumValue"
+        },
+        "PreferredTextSize": {
+          "$ref": "#/$defs/EnumValue"
+        },
+        "ReducedMotionEnabled": {
+          "type": "boolean"
+        },
+        "ViewportDisplaySize": {
+          "$ref": "#/$defs/EnumValue"
+        }
+      }
+    },
+    "StyleSheet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "role"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "$ref": "#/$defs/InstanceName"
+        },
+        "role": {
+          "description": "tokens: nur Attribute (Primitive). theme: Attribute, die auf Tokens zeigen. design: Regeln, wird per StyleLink verbunden. library: wiederverwendbare Komponentenregeln.",
+          "enum": [
+            "tokens",
+            "theme",
+            "design",
+            "library"
+          ]
+        },
+        "tokens": {
+          "description": "Attribute des StyleSheets. Export: StyleSheet:SetAttribute(name, value); TokenRef wird zu \"$Name\".",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/StyleValue"
+          }
+        },
+        "derives": {
+          "description": "Export: je Eintrag ein StyleDerive-Child (Index = Position im Array, optional Priority).",
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "stylesheet"
+                ],
+                "properties": {
+                  "stylesheet": {
+                    "$ref": "#/$defs/Id"
+                  },
+                  "priority": {
+                    "type": "integer",
+                    "description": "StyleDerive.Priority"
+                  }
+                }
+              },
+              {
+                "description": "Platzhalter fuer das aktive Theme aus themes.default; Theme-Wechsel tauscht StyleDerive.StyleSheet.",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "activeTheme"
+                ],
+                "properties": {
+                  "activeTheme": {
+                    "const": true
+                  },
+                  "priority": {
+                    "type": "integer",
+                    "description": "StyleDerive.Priority"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StyleRule"
+          }
+        }
+      }
+    },
+    "StyleRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "selector"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "selector": {
+          "description": "Roblox-Selector-Syntax: Class, .Tag, #Name, :GuiState, @StyleQuery, Kombinatoren > >> , ::PseudoInstance. Parsing in Regel V4.",
+          "type": "string",
+          "minLength": 1
+        },
+        "priority": {
+          "type": "integer",
+          "default": 0
+        },
+        "properties": {
+          "$ref": "#/$defs/StylePropertyMap"
+        },
+        "transitions": {
+          "description": "Property-Name -> Transition (SetPropertyTransition). Nur Time, Easing, Delay wirken.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/TweenInfoValue"
+          }
+        },
+        "defaultTransition": {
+          "$ref": "#/$defs/TweenInfoValue"
+        },
+        "rules": {
+          "description": "Verschachtelte Regeln (Export: StyleRule als Child dieser Regel), typisch fuer ::UICorner, :Hover.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StyleRule"
+          }
+        }
+      }
+    },
+    "ThemeSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default",
+        "available"
+      ],
+      "properties": {
+        "default": {
+          "$ref": "#/$defs/Id"
+        },
+        "available": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "Asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "enum": [
+            "image",
+            "spritesheet",
+            "animatedImage",
+            "font",
+            "sound",
+            "mesh"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "source": {
+          "oneOf": [
+            {
+              "description": "Bereits auf Roblox hochgeladen.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "uri"
+              ],
+              "properties": {
+                "uri": {
+                  "type": "string",
+                  "pattern": "^(rbxassetid://[0-9]+|rbxasset://.+)$"
+                }
+              }
+            },
+            {
+              "description": "Lokal/generiert, Upload ueber Open Cloud beim Export. Bis dahin Platzhalter in der Preview.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "file"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "generatedBy": {
+                  "type": "string"
+                },
+                "prompt": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "size": {
+          "$ref": "#/$defs/Vector2Value"
+        },
+        "sliceCenter": {
+          "$ref": "#/$defs/RectValue"
+        },
+        "sliceScale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "frames": {
+          "description": "Fuer spritesheet/animatedImage: Frames als ImageRectOffset/ImageRectSize.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "offset",
+              "size"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "offset": {
+                "$ref": "#/$defs/Vector2Value"
+              },
+              "size": {
+                "$ref": "#/$defs/Vector2Value"
+              },
+              "durationMs": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "license": {
+          "type": "string"
+        }
+      }
+    },
+    "StateModel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "variables": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "boolean",
+                  "number",
+                  "string",
+                  "list",
+                  "record"
+                ]
+              },
+              "default": {},
+              "itemShape": {
+                "description": "Fuer list/record: Feldname -> Typ.",
+                "type": "object",
+                "additionalProperties": {
+                  "enum": [
+                    "boolean",
+                    "number",
+                    "string",
+                    "Content",
+                    "Color3"
+                  ]
+                }
+              },
+              "source": {
+                "description": "Woher der Wert zur Laufzeit kommt; mock = nur Preview-Daten.",
+                "enum": [
+                  "local",
+                  "mock",
+                  "external"
+                ]
+              },
+              "mock": {
+                "description": "Beispieldaten fuer Preview und Pixel-Diff."
+              }
+            }
+          }
+        }
+      }
+    },
+    "Action": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "enum": [
+            "setState",
+            "toggleState",
+            "playAnimation",
+            "setTheme",
+            "fireSignal",
+            "custom"
+          ]
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "setState"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "variable",
+              "value"
+            ],
+            "properties": {
+              "variable": {
+                "$ref": "#/$defs/Identifier"
+              },
+              "value": {}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "toggleState"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "variable"
+            ],
+            "properties": {
+              "variable": {
+                "$ref": "#/$defs/Identifier"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "playAnimation"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "animation"
+            ],
+            "properties": {
+              "animation": {
+                "$ref": "#/$defs/Id"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "setTheme"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "theme"
+            ],
+            "properties": {
+              "theme": {
+                "$ref": "#/$defs/Id"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "fireSignal"
+              }
+            }
+          },
+          "then": {
+            "description": "Abstraktes Signal an Spiel-Code (z. B. PurchaseRequested). Mapping auf RemoteEvent/BindableEvent macht der Entwickler.",
+            "required": [
+              "signal"
+            ],
+            "properties": {
+              "signal": {
+                "$ref": "#/$defs/Identifier"
+              },
+              "payload": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "custom"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "luau"
+            ],
+            "properties": {
+              "luau": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Animation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "target",
+        "tween",
+        "to"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "target": {
+          "$ref": "#/$defs/Id"
+        },
+        "tween": {
+          "$ref": "#/$defs/TweenInfoValue"
+        },
+        "from": {
+          "$ref": "#/$defs/StylePropertyMap"
+        },
+        "to": {
+          "$ref": "#/$defs/StylePropertyMap"
+        },
+        "trigger": {
+          "oneOf": [
+            {
+              "enum": [
+                "mount",
+                "unmount",
+                "manual"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "event"
+              ],
+              "properties": {
+                "event": {
+                  "$ref": "#/$defs/Identifier"
+                },
+                "node": {
+                  "$ref": "#/$defs/Id"
+                }
+              }
+            }
+          ],
+          "default": "manual"
+        },
+        "reducedMotion": {
+          "description": "Verhalten bei GuiService.ReducedMotionEnabled.",
+          "enum": [
+            "skip",
+            "instant",
+            "keep"
+          ],
+          "default": "instant"
+        },
+        "then": {
+          "$ref": "#/$defs/Id"
+        }
+      }
+    },
+    "StatePath": {
+      "description": "State-Variable oder Pfad in ein repeat-Element (z. B. item.price).",
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$"
+    }
+  }
+}

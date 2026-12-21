@@ -1,0 +1,183 @@
+{
+  "$comment": "Kuratierte Status-Ebene. Der API Dump enthält keinen Release-/Beta-Status; diese Datei wird manuell (bzw. halbautomatisch aus DevForum-Announcements) gepflegt. confidence: high = offizielle Quelle bestätigt, medium = Sekundärquelle oder Titel, low = nur aus Dump-Tags abgeleitet.",
+  "statusValues": [
+    "release",
+    "studio-beta",
+    "client-beta",
+    "early-access",
+    "unreleased",
+    "internal",
+    "deprecated",
+    "unverified"
+  ],
+  "features": {
+    "ui-styling": {
+      "status": "release",
+      "since": "2026-01-20",
+      "confidence": "high",
+      "classes": [
+        "StyleSheet",
+        "StyleRule",
+        "StyleLink",
+        "StyleDerive"
+      ],
+      "source": "https://devforum.roblox.com/t/full-release-ui-styling-is-officially-released/4275082"
+    },
+    "style-query": {
+      "status": "release",
+      "since": "2026-05-11",
+      "confidence": "high",
+      "classes": [
+        "StyleQuery"
+      ],
+      "notes": "Bedingungen (MinSize, MaxSize, AspectRatioRange, PreferredInput, PreferredTextSize, ReducedMotionEnabled, ViewportDisplaySize) sind im Dump NotScriptable und werden per SetCondition/SetConditions gesetzt.",
+      "source": "https://devforum.roblox.com/t/full-release-stylequery-more-styling-features/4566519"
+    },
+    "uistroke-improvements": {
+      "status": "release",
+      "since": null,
+      "confidence": "medium",
+      "members": [
+        "UIStroke.BorderOffset",
+        "UIStroke.BorderStrokePosition",
+        "UIStroke.StrokeSizingMode",
+        "UIStroke.ZIndex"
+      ],
+      "notes": "Thread-Titel lautet inzwischen [Full Release]. Das Projektkonzept führte das noch als 'teilweise Beta'. Genaues Datum und exakte Member-Liste unbestätigt (DevForum war bei der Recherche im Wartungsmodus).",
+      "source": "https://devforum.roblox.com/t/full-release-uistroke-improvements-scaling-offsets-and-more/3958036"
+    },
+    "uishadow-and-individual-corners": {
+      "status": "release",
+      "since": "2026-05",
+      "confidence": "medium",
+      "classes": [
+        "UIShadow"
+      ],
+      "members": [
+        "UICorner.TopLeftRadius",
+        "UICorner.TopRightRadius",
+        "UICorner.BottomLeftRadius",
+        "UICorner.BottomRightRadius"
+      ],
+      "notes": "UICorner.CornerRadius ist jetzt NotReplicated (Sammel-Alias für die vier Ecken).",
+      "source": "https://devforum.roblox.com/t/full-release-new-ui-capabilities-shadows-individual-corners/4636263"
+    },
+    "uishadow-upgrade": {
+      "status": "release",
+      "since": null,
+      "confidence": "medium",
+      "members": [
+        "UIShadow.Spread",
+        "UIShadow.Inset",
+        "UIShadow.Mode",
+        "UIShadow.ShowBehindParent"
+      ],
+      "notes": "Welche Properties genau zum Upgrade gehören, ist geschätzt.",
+      "source": "https://devforum.roblox.com/t/full-release-upgraded-uishadow-capabilities/4934553"
+    },
+    "ui-blur": {
+      "status": "unreleased",
+      "since": null,
+      "confidence": "low",
+      "classes": [
+        "UIBlur"
+      ],
+      "notes": "Klasse ist im Dump NotBrowsable, keine Ankündigung gefunden. Nicht generieren."
+    },
+    "particle-emitter-2d": {
+      "status": "studio-beta",
+      "since": "2026-11-19",
+      "confidence": "high",
+      "classes": [
+        "ParticleEmitter2D"
+      ],
+      "enable": "Studio: File > Beta Features > UI Particles",
+      "publishable": false,
+      "notes": "Warp*, Detail*, AlphaErosion, BaseWarpStrength sind zusätzlich NotBrowsable: als 'unreleased' behandeln.",
+      "source": "https://create.roblox.com/docs/ui/2D-particle-emitters"
+    },
+    "animated-images": {
+      "status": "early-access",
+      "since": "2026-10-27",
+      "confidence": "medium",
+      "classes": [
+        "AnimationPlayer",
+        "AnimatedImageService"
+      ],
+      "enable": "Early Access Program (Bewerbung per DevForum-Survey, Freischaltung in Wellen)",
+      "publishable": false,
+      "notes": "Es gibt keine Klasse 'AnimatedImage': das ist ein Asset-Typ (.ase-Import). Wiedergabe über AnimationPlayer unter einem ImageLabel. AnimatedImageService hat im öffentlichen Dump keine Member.",
+      "source": "https://devforum.roblox.com/t/early-access-program-build-2d-games-with-animatedimages/4960734"
+    },
+    "flex-layout": {
+      "status": "release",
+      "since": "2024",
+      "confidence": "medium",
+      "classes": [
+        "UIFlexItem"
+      ],
+      "members": [
+        "UIListLayout.Wraps",
+        "UIListLayout.HorizontalFlex",
+        "UIListLayout.VerticalFlex",
+        "UIListLayout.ItemLineAlignment"
+      ]
+    },
+    "ui-drag-detector": {
+      "status": "release",
+      "since": "2024",
+      "confidence": "medium",
+      "classes": [
+        "UIDragDetector"
+      ]
+    },
+    "path2d": {
+      "status": "release",
+      "since": "2024",
+      "confidence": "medium",
+      "classes": [
+        "Path2D"
+      ]
+    },
+    "relative-gui": {
+      "status": "internal",
+      "confidence": "low",
+      "classes": [
+        "RelativeGui"
+      ],
+      "notes": "Keine Member, keine Doku gefunden."
+    },
+    "ad-gui": {
+      "status": "release",
+      "confidence": "medium",
+      "classes": [
+        "AdGui"
+      ],
+      "notes": "Werbeflächen, nicht von der KI generieren."
+    },
+    "input-action-label": {
+      "status": "unverified",
+      "confidence": "low",
+      "classes": [
+        "InputActionLabel"
+      ],
+      "notes": "Neue GuiObject-Klasse (zeigt das Eingabe-Symbol einer InputAction). Status und Doku nicht bestätigt."
+    },
+    "text-channel-window": {
+      "status": "unverified",
+      "confidence": "low",
+      "classes": [
+        "TextChannelWindow"
+      ],
+      "notes": "Neue GuiObject-Klasse für Chat-Darstellung. Status nicht bestätigt."
+    },
+    "video-display": {
+      "status": "unreleased",
+      "confidence": "low",
+      "classes": [
+        "VideoDisplay"
+      ],
+      "notes": "NotBrowsable, vermutlich Nachfolger/Variante von VideoFrame."
+    }
+  }
+}

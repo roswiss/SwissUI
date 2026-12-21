@@ -1,0 +1,17 @@
+.sui-rich { display: grid; grid-template-columns: minmax(0,1fr); gap: 5px; margin-bottom: 10px; }
+.sui-rich .sr-controls,.sui-rich .sr-status { display: flex; gap: 4px; align-items: center; min-width: 0; }
+.sui-rich .sr-status { justify-content: space-between; color: var(--cv-dim,#babdcb); }
+.sui-rich .sr-status small { font-size: 11px; }
+.sui-rich .sui-rich-btn,.sui-rich input[type=number] {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--cv-control,var(--panel-2)); border-radius: 5px; padding: 4px 6px;
+  color: inherit; border: 1px solid transparent; font-size: 11px; min-width: 0; height: 27px;
+}
+.sui-rich .sui-rich-btn { cursor: pointer; }
+.sui-rich .sui-rich-btn[aria-pressed=true] { color: var(--selected-text); border-color: var(--accent-2); background: var(--selected); }
+.sui-rich .sr-status .sui-rich-btn { height: 21px; background: transparent; color: var(--selected-text); }
+.sui-rich .sr-controls .sui-rich-btn { flex: 1; }
+.sui-rich .sr-controls input[type=number] { width: 58px; }
+.sui-rich .sr-controls input[type=color] { margin: 0; width: 54px; padding: 2px; border: 0; }
+.sui-rich .sui-rich-btn:disabled { cursor: default; opacity: .42; }
+.sui-rich textarea::selection { background: var(--selected-border); color: white; }

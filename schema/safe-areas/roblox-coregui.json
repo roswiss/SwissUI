@@ -1,0 +1,68 @@
+{
+  "profileId": "roblox-coregui-2026-12",
+  "description": "Sperrzonen der Roblox-CoreGui (TopBar, Chat, Touch-Steuerung) und Testbildschirme fuer validate.py.",
+  "status": "measured",
+  "source": "Studio 0.749, Play-Modus im Device Simulator (Desktop, iPhone 6 Plus, iPhone 16 Pro, iPad), gemessen 2026-12-07",
+  "sizeFormat": "Zahl = px, null = volle Breite/Hoehe, Objekt = {scale, offset, max} relativ zum Bildschirm",
+  "viewports": [
+    { "id": "desktop-1080", "size": [1920, 1080], "input": "KeyboardAndMouse", "topInset": 58 },
+    { "id": "desktop-720", "size": [1280, 720], "input": "KeyboardAndMouse", "topInset": 58 },
+    { "id": "ipad", "size": [1024, 768], "input": "Touch", "topInset": 58 },
+    { "id": "iphone-16-pro", "size": [874, 402], "input": "Touch", "topInset": 58, "note": "Notch-Seiteninsets nicht modelliert" },
+    { "id": "phone-844", "size": [844, 390], "input": "Touch", "topInset": 58 },
+    { "id": "iphone-6-plus", "size": [736, 414], "input": "Touch", "topInset": 58 }
+  ],
+  "zones": [
+    {
+      "id": "topbar",
+      "label": "Roblox-TopBar",
+      "anchor": "top",
+      "offset": [0, 0],
+      "size": [null, 58],
+      "status": "measured",
+      "note": "Ueberall 58 px. Menue- und Chat-Button bei y 12, 44 px gross; frei erst ab x 164. Jede ScreenGui mit CoreUISafeInsets (Default) liegt darunter."
+    },
+    {
+      "id": "chat",
+      "label": "Standard-Chatfenster (TextChatService)",
+      "anchor": "topLeft",
+      "offset": [0, 58],
+      "size": [{ "scale": 0.4, "max": 475 }, { "scale": 0.25 }],
+      "optional": true,
+      "status": "measured",
+      "note": "Groesse gemessen; Lage oben links direkt unter der TopBar angenommen. Nur geprueft mit safeAreas.enable ['chat']."
+    },
+    {
+      "id": "touch-thumbstick",
+      "label": "Touch-Thumbstick-Feld (TouchGui)",
+      "anchor": "bottomLeft",
+      "offset": [0, 0],
+      "size": [{ "scale": 0.4 }, { "scale": 0.6667 }],
+      "inputs": ["Touch"],
+      "status": "measured",
+      "note": "Ganzes Feld unten links: 40 % der Breite, ab einem Drittel der Hoehe bis unten."
+    },
+    {
+      "id": "touch-jump",
+      "label": "Touch-Sprungknopf, Phone",
+      "anchor": "bottomRight",
+      "offset": [25, 20],
+      "size": [70, 70],
+      "inputs": ["Touch"],
+      "devices": { "minAxisMax": 500 },
+      "status": "measured",
+      "note": "Groesse gemessen (70 px). Lage aus dem Roblox-TouchJumpModule (x = Breite - 95, y = Hoehe - 90), nicht gemessen."
+    },
+    {
+      "id": "touch-jump-tablet",
+      "label": "Touch-Sprungknopf, Tablet",
+      "anchor": "bottomRight",
+      "offset": [50, 90],
+      "size": [120, 120],
+      "inputs": ["Touch"],
+      "devices": { "minAxisMin": 501 },
+      "status": "measured",
+      "note": "Groesse gemessen (120 px). Lage aus dem Roblox-TouchJumpModule (x = Breite - 170, y = Hoehe - 210), nicht gemessen."
+    }
+  ]
+}

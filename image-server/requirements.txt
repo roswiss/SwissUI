@@ -1,0 +1,2 @@
+# zusaetzlich zu ComfyUI/requirements.txt (aiohttp, Pillow kommen von dort)
+rembg[gpu]>=2.0.60

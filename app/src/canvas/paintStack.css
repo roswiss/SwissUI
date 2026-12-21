@@ -1,0 +1,79 @@
+.sui-stack {
+  --ps-line: var(--line);
+  --ps-muted: var(--dim);
+  --ps-control: var(--panel-2);
+  --ps-accent: var(--accent-2);
+  min-width: 0;
+  font: 12px/1.4 Inter, system-ui, sans-serif;
+  color: var(--text);
+  color-scheme: dark;
+  background: var(--panel);
+}
+.sui-stack *, .sui-stack { box-sizing: border-box; }
+.sui-stack summary, .sui-stack h4, .sui-stack .ps-add, .sui-stack .ps-entry, .sui-stack .ps-metric,
+.sui-stack :is(.sui-ps-btn,.sui-ps-name) {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 5px;
+}
+.sui-stack summary { font-weight: 600; cursor: pointer; list-style: none; }
+.sui-stack summary::-webkit-details-marker { display: none; }
+.sui-stack summary > svg:first-child { margin-left: -4px; color: var(--ps-muted); }
+.sui-stack[open] summary > svg:first-child { transform: rotate(90deg); }
+.sui-stack summary > svg:nth-child(2) { color: var(--ps-accent); }
+.sui-stack summary > small { margin-left: auto; padding: 1px 6px; background: var(--selected); color: var(--selected-text); border-radius: 6px; }
+.sui-stack .ps-section, .sui-stack .ps-controls, .sui-stack .ps-grid, .sui-stack .ps-point, .sui-stack .ps-mix {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.sui-stack .ps-section { border-top: 1px solid var(--ps-line); padding-top: 11px; margin-top: 13px; }
+.sui-stack .ps-section:first-of-type { border-top: none; padding-top: 0; }
+.sui-stack .ps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sui-stack .ps-mix { grid-template-columns: minmax(0, 1fr) 74px; }
+.sui-stack .ps-point { grid-template-columns: repeat(2, minmax(0, 1fr)) 22px; }
+.sui-stack .ps-grid label { color: var(--ps-muted); font-size: 11px; display: flex; align-items: center; min-width: 0; }
+.sui-stack .ps-grid input[type="checkbox"] { accent-color: var(--ps-accent); margin: 0 5px 0 0; }
+.sui-stack .ps-grid input[type="color"] { width: 100%; height: 28px; min-width: 0; border: 0; padding: 2px; background: var(--ps-control); border-radius: 6px; }
+.sui-stack :is(p,h4) { margin: 0; font-size: inherit; }
+.sui-stack h4 { justify-content: space-between; font-weight: 600; }
+.sui-stack h4 small, .sui-stack p { color: var(--ps-muted); font-size: 11px; font-weight: 400; }
+.sui-stack > p { margin-top: 7px; }
+.sui-stack :is(.sui-ps-btn,.sui-ps-name,.ps-select,.ps-metric) {
+  padding: 5px 6px;
+  min-width: 0;
+  border: 0;
+  color: inherit;
+  background: var(--ps-control);
+  border-radius: 6px;
+  font: inherit;
+  height: 28px;
+}
+.sui-stack .ps-select { width: 100%; text-overflow: ellipsis; cursor: pointer; }
+.sui-stack .ps-metric span { color: var(--ps-muted); font-size: 11px; white-space: nowrap; }
+.sui-stack .ps-metric input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  color: #f6f7fc;
+  background: transparent;
+  font: 12px/1.35 Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+  padding: 0;
+}
+.sui-stack .ps-metric input::-webkit-inner-spin-button { appearance: none; }
+.sui-stack :is(.sui-ps-btn,.sui-ps-name) { cursor: pointer; justify-content: center; }
+.sui-stack .sui-ps-btn { color: var(--ps-muted); padding: 4px; flex-shrink: 0; }
+.sui-stack .sui-ps-btn:disabled { opacity: .35; cursor: default; }
+.sui-stack .ps-add > button { color: white; background: var(--accent); width: 28px; }
+.sui-stack .ps-entry { border: 1px solid transparent; border-radius: 6px; background: var(--panel-2); gap: 0; padding: 2px; }
+.sui-stack .ps-entry[data-active="true"] { border-color: var(--ps-accent); background: var(--selected-muted); }
+.sui-stack .ps-entry :is(.sui-ps-btn,.sui-ps-name) { height: 25px; background: transparent; padding: 3px; }
+.sui-stack .ps-entry .sui-ps-name { flex: 1; justify-content: start; }
+.sui-stack .ps-entry .sui-ps-name b { font-size: 11px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sui-stack .ps-entry .sui-ps-name span { height: 14px; width: 14px; border-radius: 3px; flex-shrink: 0; box-shadow: inset 0 0 0 1px #fff3; }
+.cv-app .cv-main .sui-stack .sui-ps-btn svg.lucide { width: 14px; height: 14px; }
+.sui-stack .ps-controls { padding-top: 3px; }

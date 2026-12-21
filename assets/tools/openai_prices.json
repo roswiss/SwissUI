@@ -1,0 +1,15 @@
+{
+  "_note": "USD pro 1 Mio. Tokens. Quelle: developers.openai.com/api/docs/models/gpt-image-2.6-sunburst und /api/docs/pricing, Stand 2026-12-09. Die Preisseite zeigt für 2.5/2.6 teils tiefere Sätze (Bild-Ausgabe 15 USD); hier stehen bewusst die höheren, damit Schätzung und Limit nie zu tief liegen. Abgerechnet wird nach den echten Tokens aus usage.",
+  "fallback": "gpt-image-2.6",
+  "models": {
+    "gpt-image-2.6": {"text_input": 5.0, "image_input": 8.0, "image_output": 30.0},
+    "gpt-image-2.5": {"text_input": 5.0, "image_input": 8.0, "image_output": 30.0},
+    "gpt-image-2": {"text_input": 5.0, "image_input": 8.0, "image_output": 30.0},
+    "gpt-image-1.5": {"text_input": 5.0, "image_input": 8.0, "image_output": 32.0},
+    "gpt-image-1-mini": {"text_input": 2.0, "image_input": 2.5, "image_output": 8.0},
+    "chatgpt-image-latest": {"text_input": 5.0, "image_input": 8.0, "image_output": 30.0}
+  },
+  "_estimate_note": "Vorsichtige Obergrenze der Ausgabe-Tokens für 1024x1024; grössere Bilder werden nach Fläche hochgerechnet. Gemessen wurden z. B. 824 (low), 1449 (medium), 1758 (high) Tokens.",
+  "estimated_output_tokens": {"low": 1000, "medium": 2500, "high": 7000, "auto": 7000, "xhigh": 9000, "max": 12000},
+  "estimated_tokens_per_reference_image": 3000
+}

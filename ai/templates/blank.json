@@ -1,0 +1,450 @@
+{
+  "$schema": "../../schema/roblox-ui-document.schema.json",
+  "schemaVersion": 2,
+  "target": "roblox",
+  "meta": {
+    "name": "NewUI",
+    "description": "Startvorlage: Vollbild-Menue mit Panel, Titel und Button, zwei Themes, Touch-Layout. Solange es offen ist, ist die Touch-Steuerung aus.",
+    "generator": "swissui-studio/ai",
+    "defaultLocale": "de-ch",
+    "designViewport": {
+      "$type": "Vector2",
+      "value": [
+        1920,
+        1080
+      ]
+    }
+  },
+  "themes": {
+    "default": "theme-dark",
+    "available": [
+      "theme-dark",
+      "theme-light"
+    ]
+  },
+  "state": {
+    "variables": {
+      "uiOpen": {
+        "type": "boolean",
+        "default": true,
+        "source": "local"
+      }
+    }
+  },
+  "actions": [
+    {
+      "id": "close-ui",
+      "kind": "setState",
+      "variable": "uiOpen",
+      "value": false
+    }
+  ],
+  "services": {
+    "GuiService": {
+      "TouchControlsEnabled": {
+        "$state": "uiOpen",
+        "map": {
+          "cases": [
+            {
+              "when": true,
+              "value": false
+            }
+          ],
+          "default": true
+        }
+      }
+    }
+  },
+  "stylesheets": [
+    {
+      "id": "tokens",
+      "name": "Tokens",
+      "role": "tokens",
+      "tokens": {
+        "Indigo500": {
+          "$type": "Color3",
+          "value": "#6366F1"
+        },
+        "Indigo700": {
+          "$type": "Color3",
+          "value": "#4338CA"
+        },
+        "Slate900": {
+          "$type": "Color3",
+          "value": "#181C29"
+        },
+        "Slate800": {
+          "$type": "Color3",
+          "value": "#232838"
+        },
+        "Slate100": {
+          "$type": "Color3",
+          "value": "#F1F5F9"
+        },
+        "White": {
+          "$type": "Color3",
+          "value": "#FFFFFF"
+        },
+        "Space2": {
+          "$type": "UDim",
+          "value": [
+            0,
+            8
+          ]
+        },
+        "Space4": {
+          "$type": "UDim",
+          "value": [
+            0,
+            16
+          ]
+        },
+        "Space6": {
+          "$type": "UDim",
+          "value": [
+            0,
+            24
+          ]
+        },
+        "RadiusMd": {
+          "$type": "UDim",
+          "value": [
+            0,
+            12
+          ]
+        },
+        "RadiusLg": {
+          "$type": "UDim",
+          "value": [
+            0,
+            20
+          ]
+        },
+        "FontHeading": {
+          "$type": "Font",
+          "family": "rbxasset://fonts/families/Montserrat.json",
+          "weight": "ExtraBold"
+        },
+        "FontBody": {
+          "$type": "Font",
+          "family": "rbxasset://fonts/families/GothamSSm.json",
+          "weight": "Medium"
+        }
+      }
+    },
+    {
+      "id": "theme-dark",
+      "name": "ThemeDark",
+      "role": "theme",
+      "derives": [
+        {
+          "stylesheet": "tokens"
+        }
+      ],
+      "tokens": {
+        "Surface": {
+          "$token": "Slate900"
+        },
+        "TextPrimary": {
+          "$token": "White"
+        },
+        "Primary": {
+          "$token": "Indigo700"
+        },
+        "OnPrimary": {
+          "$token": "White"
+        }
+      }
+    },
+    {
+      "id": "theme-light",
+      "name": "ThemeLight",
+      "role": "theme",
+      "derives": [
+        {
+          "stylesheet": "tokens"
+        }
+      ],
+      "tokens": {
+        "Surface": {
+          "$token": "Slate100"
+        },
+        "TextPrimary": {
+          "$token": "Slate900"
+        },
+        "Primary": {
+          "$token": "Indigo700"
+        },
+        "OnPrimary": {
+          "$token": "White"
+        }
+      }
+    },
+    {
+      "id": "design",
+      "name": "Design",
+      "role": "design",
+      "derives": [
+        {
+          "stylesheet": "tokens"
+        },
+        {
+          "activeTheme": true
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-panel",
+          "selector": ".Panel",
+          "properties": {
+            "BackgroundColor3": {
+              "$token": "Surface"
+            },
+            "BorderSizePixel": 0,
+            "Size": {
+              "$type": "UDim2",
+              "value": [
+                0,
+                520,
+                0,
+                320
+              ]
+            }
+          },
+          "rules": [
+            {
+              "id": "rule-panel-corner",
+              "selector": "::UICorner",
+              "properties": {
+                "CornerRadius": {
+                  "$token": "RadiusLg"
+                }
+              }
+            },
+            {
+              "id": "rule-panel-padding",
+              "selector": "::UIPadding",
+              "properties": {
+                "PaddingTop": {
+                  "$token": "Space6"
+                },
+                "PaddingBottom": {
+                  "$token": "Space6"
+                },
+                "PaddingLeft": {
+                  "$token": "Space6"
+                },
+                "PaddingRight": {
+                  "$token": "Space6"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "rule-panel-touch",
+          "selector": ".Panel@Touch",
+          "priority": 10,
+          "properties": {
+            "Size": {
+              "$type": "UDim2",
+              "value": [
+                0.9,
+                0,
+                0.85,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "id": "rule-panel-list",
+          "selector": ".Panel > UIListLayout",
+          "properties": {
+            "Padding": {
+              "$token": "Space4"
+            }
+          }
+        },
+        {
+          "id": "rule-heading",
+          "selector": "TextLabel.Heading",
+          "properties": {
+            "FontFace": {
+              "$token": "FontHeading"
+            },
+            "TextColor3": {
+              "$token": "TextPrimary"
+            },
+            "TextSize": 36,
+            "BackgroundTransparency": 1
+          }
+        },
+        {
+          "id": "rule-primary-btn",
+          "selector": "TextButton.PrimaryButton",
+          "properties": {
+            "BackgroundColor3": {
+              "$token": "Primary"
+            },
+            "TextColor3": {
+              "$token": "OnPrimary"
+            },
+            "FontFace": {
+              "$token": "FontBody"
+            },
+            "TextSize": 22,
+            "BorderSizePixel": 0,
+            "AutoButtonColor": false
+          },
+          "rules": [
+            {
+              "id": "rule-primary-btn-corner",
+              "selector": "::UICorner",
+              "properties": {
+                "CornerRadius": {
+                  "$token": "RadiusMd"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "main-gui",
+      "className": "ScreenGui",
+      "name": "NewUI",
+      "styleLink": "design",
+      "properties": {
+        "ResetOnSpawn": false,
+        "ZIndexBehavior": {
+          "$type": "Enum",
+          "enum": "ZIndexBehavior",
+          "value": "Sibling"
+        },
+        "ScreenInsets": {
+          "$type": "Enum",
+          "enum": "ScreenInsets",
+          "value": "CoreUISafeInsets"
+        },
+        "Enabled": {
+          "$state": "uiOpen"
+        }
+      },
+      "children": [
+        {
+          "id": "panel",
+          "className": "Frame",
+          "name": "Panel",
+          "tags": [
+            "Panel"
+          ],
+          "properties": {
+            "Position": {
+              "$type": "UDim2",
+              "value": [
+                0.5,
+                0,
+                0.5,
+                0
+              ]
+            },
+            "AnchorPoint": {
+              "$type": "Vector2",
+              "value": [
+                0.5,
+                0.5
+              ]
+            }
+          },
+          "children": [
+            {
+              "id": "q-touch",
+              "className": "StyleQuery",
+              "name": "Touch",
+              "conditions": {
+                "PreferredInput": {
+                  "$type": "Enum",
+                  "enum": "PreferredInput",
+                  "value": "Touch"
+                }
+              }
+            },
+            {
+              "id": "panel-layout",
+              "className": "UIListLayout",
+              "name": "Layout",
+              "properties": {
+                "FillDirection": {
+                  "$type": "Enum",
+                  "enum": "FillDirection",
+                  "value": "Vertical"
+                },
+                "SortOrder": {
+                  "$type": "Enum",
+                  "enum": "SortOrder",
+                  "value": "LayoutOrder"
+                },
+                "HorizontalAlignment": {
+                  "$type": "Enum",
+                  "enum": "HorizontalAlignment",
+                  "value": "Center"
+                }
+              }
+            },
+            {
+              "id": "title",
+              "className": "TextLabel",
+              "name": "Title",
+              "tags": [
+                "Heading"
+              ],
+              "properties": {
+                "LayoutOrder": 1,
+                "Text": "Titel",
+                "Size": {
+                  "$type": "UDim2",
+                  "value": [
+                    1,
+                    0,
+                    0,
+                    48
+                  ]
+                }
+              }
+            },
+            {
+              "id": "primary-btn",
+              "className": "TextButton",
+              "name": "PrimaryButton",
+              "tags": [
+                "PrimaryButton"
+              ],
+              "properties": {
+                "LayoutOrder": 2,
+                "Text": "Weiter",
+                "Size": {
+                  "$type": "UDim2",
+                  "value": [
+                    0,
+                    220,
+                    0,
+                    56
+                  ]
+                }
+              },
+              "events": {
+                "Activated": [
+                  "close-ui"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

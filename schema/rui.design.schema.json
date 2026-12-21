@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/roswiss/SwissUI-Studio/schema/rui.design.schema.json",
+  "title": "SwissUI-Studio Design-Datei (<spiel>.design.json)",
+  "description": "Gemeinsame Tokens, Themes und Library-StyleSheets eines Spiels. UI-Dokumente binden sie mit imports ein; der Export baut sie einmal im Modul _Design.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "designVersion",
+    "name",
+    "stylesheets"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "designVersion": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name des Spiels bzw. Design-Systems (Ordnername in ReplicatedStorage: <name>_Design)."
+    },
+    "description": {
+      "type": "string"
+    },
+    "stylesheets": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "roblox-ui-document.schema.json#/$defs/StyleSheet"
+          },
+          {
+            "properties": {
+              "role": {
+                "enum": [
+                  "tokens",
+                  "theme",
+                  "library"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "themes": {
+      "$ref": "roblox-ui-document.schema.json#/$defs/ThemeSet"
+    },
+    "imageStyle": {
+      "type": "string",
+      "description": "Stil-Vorsatz fuer Bild-Prompts aller UIs des Spiels (rui assets generate)."
+    },
+    "components": {
+      "description": "Wiederverwendbare Bausteine (Stufe 2). Ein Knoten im Dokument benutzt sie mit component: {name, variant, props}. Export: je Komponente eine React-Komponente im Modul _Design.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Z][A-Za-z0-9]*$",
+        "not": {
+          "enum": [
+            "Runtime",
+            "Manifest",
+            "Components"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "root"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "inputs": {
+            "description": "Typisierte Eingaben. Im Teilbaum als {\"$input\": \"name\"} benutzt; event-Eingaben in events-Listen.",
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^[a-z][A-Za-z0-9]*$",
+              "not": {
+                "enum": [
+                  "name",
+                  "variant",
+                  "tags",
+                  "rootProps",
+                  "key",
+                  "children"
+                ]
+              }
+            },
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type"
+              ],
+              "properties": {
+                "type": {
+                  "enum": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "Content",
+                    "Color3",
+                    "event"
+                  ]
+                },
+                "default": {},
+                "required": {
+                  "type": "boolean"
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "variants": {
+            "description": "Varianten: zusaetzliche Tags am Wurzelknoten (gestylt ueber Regeln, z. B. .ButtonPrimary.Danger).",
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                  }
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "root": {
+            "description": "Teilbaum wie ein Knoten im Dokument (ids lokal zur Komponente).",
+            "type": "object",
+            "required": [
+              "id",
+              "className"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "roblox-ui-document.schema.json#/$defs/Id"
+              },
+              "className": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

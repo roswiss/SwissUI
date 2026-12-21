@@ -1,0 +1,107 @@
+{
+  "_comment": "jsdotlua/react 17 und Abhaengigkeiten von npm (gleicher Code wie die Wally-Pakete). bundle_react.py prueft die Integritaet.",
+  "packages": {
+    "@jsdotlua/boolean": {
+      "integrity": "sha512-FQslaImrO3m2Jq7X4pd4lR+/N67Q9LI9hII+eagY1D0nYy72SuHndxrkVR6q9PdX7/wMcUdWPd4Irt0P+969gQ==",
+      "main": "src/init.lua",
+      "tarball": "https://registry.npmjs.org/@jsdotlua/boolean/-/boolean-1.2.7.tgz",
+      "version": "1.2.7"
+    },
+    "@jsdotlua/collections": {
+      "integrity": "sha512-7hMBvar+3GKhzpbPsZUf/MTFR3qYXX5CtoGEXNVLVLoGxnFSFBsz6k+U1u89eU+Jt1DDG3I5cLaCold5P0sqlQ==",
+      "main": "src/init.lua",
+      "tarball": "https://registry.npmjs.org/@jsdotlua/collections/-/collections-1.2.7.tgz",
+      "version": "1.2.7"
+    },
+    "@jsdotlua/console": {
+      "integrity": "sha512-tvhvV9XMb9U5sSylOvJYt1ReSpG9aTleECdvZ/MQRIeY2a8mXLCAZ3nVLeLZq4q6BkBQZVu6qPkwSzaWHH/yYQ==",
+      "main": "src/init.lua",
+      "tarball": "https://registry.npmjs.org/@jsdotlua/console/-/console-1.2.7.tgz",
+      "version": "1.2.7"
+    },
+    "@jsdotlua/es7-types": {
+      "integrity": "sha512-W15Fzbd8Vl/px2XhUPAOEWAjE4jJtm1/MAwI7Tf3JEIzyB3Di7yzo6rJhiTHWJJBmlXvOxmDIm5V12I3gUVVTg==",
+      "main": "src/init.lua",
+      "tarball": "https://registry.npmjs.org/@jsdotlua/es7-types/-/es7-types-1.2.7.tgz",
+      "version": "1.2.7"
+    },
+    "@jsdotlua/instance-of": {
+      "integrity": "sha512-VxhRIIaIUCy2+Yv0e/2+r/rzI7Om2vO/EFXTabxM7dZTAHIVgnMknl+NXDybmdq3lKLAwNHcxKKQqthsqALS5A==",
+      "main": "src/init.lua",
+      "tarball": "https://registry.npmjs.org/@jsdotlua/instance-of/-/instance-of-1.2.7.tgz",
+      "version": "1.2.7"
+    },
+    "@jsdotlua/luau-polyfill": {
+      "integrity": "sha512-OAFAc5eIRNyz5jetEGxoNnVUticohaVG8b76HEJp8XlN4zjKizFDza/MUMOXyQE7ws4JYiKpdIUNllbxSq90OQ==",
+      "main": "src/init.lua",
+      "tarball": "https://registry.npmjs.org/@jsdotlua/luau-polyfill/-/luau-polyfill-1.2.7.tgz",
+      "version": "1.2.7"
+    },
+    "@jsdotlua/math": {
+      "integrity": "sha512-hstESgP7DzeF3dWeM1h60FFxJc/RR4/jOO1VV5s3zKSU8+2WL5sCFaUxnM7MEA1paByrZsuYowwliax5lMfyNg==",
+      "main": "src/init.lua",
+      "tarball": "https://registry.npmjs.org/@jsdotlua/math/-/math-1.2.7.tgz",
+      "version": "1.2.7"
+    },
+    "@jsdotlua/number": {
+      "integrity": "sha512-gKqDlUi2y4sHnW+P32XsTwjTgO/jgiVxfrHXhQPjViMbADmqkdj2OQju1vVKBOX22YQnHcFjrQz8FLou5dYVNg==",
+      "main": "src/init.lua",
+      "tarball": "https://registry.npmjs.org/@jsdotlua/number/-/number-1.2.7.tgz",
+      "version": "1.2.7"
+    },
+    "@jsdotlua/promise": {
+      "integrity": "sha512-uMwL18+wAhzJ65O9VYEsS2+ns5J/ABcY3oTASznlKdPU+syE1LK1hTy/LqEouHiDNZ1zAvmNUA3kY7oZ4/3gOw==",
+      "main": "lib/init.lua",
+      "tarball": "https://registry.npmjs.org/@jsdotlua/promise/-/promise-3.5.0.tgz",
+      "version": "3.5.0"
+    },
+    "@jsdotlua/react": {
+      "integrity": "sha512-hZ+z4DOKZlHr5UGgomJgD8kCiqHzR+fZyNcIw0RS9G+ADUapnyW+hCSnrxTHmPA9PFhJKvnn7a8boDyGIxd6/g==",
+      "main": "src/init.luau",
+      "tarball": "https://registry.npmjs.org/@jsdotlua/react/-/react-17.2.1.tgz",
+      "version": "17.2.1"
+    },
+    "@jsdotlua/react-reconciler": {
+      "integrity": "sha512-wtSXXM5Dl7YVXc8C8N50nF+P2iEM6uqWiQDpUevYgyz4G9bJomI12naWfDs5LGhtlX/Pnigxa3GiyFjnTHsCtQ==",
+      "main": "src/init.luau",
+      "tarball": "https://registry.npmjs.org/@jsdotlua/react-reconciler/-/react-reconciler-17.2.1.tgz",
+      "version": "17.2.1"
+    },
+    "@jsdotlua/react-roblox": {
+      "integrity": "sha512-C2Q6UvVvyUwlNQ2grAXx/Ou5z2zlFHB8ROUJBDZ+pLAYK43tlYa+EhLGhn7J2CLP6YtlPaXA3qaMgzz9oDyYPg==",
+      "main": "src/init.luau",
+      "tarball": "https://registry.npmjs.org/@jsdotlua/react-roblox/-/react-roblox-17.2.1.tgz",
+      "version": "17.2.1"
+    },
+    "@jsdotlua/scheduler": {
+      "integrity": "sha512-hTnoLYG899h3uVNPakYT6l7zCG8es+qgzxEYniaZesSA9UG+2VbKUvobXvbaargeKmr6Unm3lAryEvT+vZ5gKQ==",
+      "main": "src/init.luau",
+      "tarball": "https://registry.npmjs.org/@jsdotlua/scheduler/-/scheduler-17.2.1.tgz",
+      "version": "17.2.1"
+    },
+    "@jsdotlua/shared": {
+      "integrity": "sha512-Ot9X5Es+5ihpDWJi58K+KS09NEvequK4bJ0i8QkniYw8dDRFyBwRUPK5afy2YZyEe6i20ow7fDip4jb0HdYjcg==",
+      "main": "src/init.luau",
+      "tarball": "https://registry.npmjs.org/@jsdotlua/shared/-/shared-17.2.1.tgz",
+      "version": "17.2.1"
+    },
+    "@jsdotlua/string": {
+      "integrity": "sha512-iKmneySgoREgrkfM63hplt9s+18Zjy+QHdtP3jDDgysTcZTSFMhJYx1pgshfFHUBNyTo3UKIVbe0Tw1K+Y6xMw==",
+      "main": "src/init.lua",
+      "tarball": "https://registry.npmjs.org/@jsdotlua/string/-/string-1.2.7.tgz",
+      "version": "1.2.7"
+    },
+    "@jsdotlua/timers": {
+      "integrity": "sha512-Z/VGJ2P80QGdGxt1WPzEfbyepW7zKitJhKliXYVV2O7/wmPpEn4pSyLvgJBeE0ABZBD1zWmLUXx2AEik/Ptabg==",
+      "main": "src/init.lua",
+      "tarball": "https://registry.npmjs.org/@jsdotlua/timers/-/timers-1.2.7.tgz",
+      "version": "1.2.7"
+    },
+    "symbol-luau": {
+      "integrity": "sha512-rOkl1ZSO5xMTHjCBkEgR2w55KDlJCdBYKWvR+x+1MTQjcFwRA/3XjWLJn+FGfpHELdsZ/GlPUTXRt7toQe74Ig==",
+      "main": "src/init.lua",
+      "tarball": "https://registry.npmjs.org/symbol-luau/-/symbol-luau-1.0.1.tgz",
+      "version": "1.0.1"
+    }
+  }
+}

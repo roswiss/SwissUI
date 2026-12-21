@@ -1,0 +1,27 @@
+.cv-pages{padding:8px 10px;border-bottom:1px solid var(--cv-border);flex:none;max-height:23%;overflow:auto;scrollbar-width:thin}
+.cv-pages>.cv-row{padding-left:6px}
+.cv-app .cv-pages .cv-row{gap:2px}
+.cv-app .cv-main .cv-pages button{padding:5px}
+.cv-page-list .cv-page{flex:1;min-width:0;justify-content:flex-start;gap:7px}
+.cv-page span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cv-app .cv-page-list .cv-page[aria-pressed=true]{background:var(--selected);color:var(--selected-text)}
+.cv-app .cv-rail:not(line){overflow:auto;scrollbar-width:none}
+.cv-pages svg,.cv-book svg{width:14px;height:14px;flex-shrink:0}
+.cv-app .cv-main .cv-book button,.cv-book strong{display:flex;align-items:center;gap:5px;text-align:left;font-size:12px}
+.cv-book,.cv-book fieldset,.cv-book-item,.cv-book label{display:flex;flex-direction:column;gap:9px;min-width:0;overflow-wrap:anywhere}
+.cv-book fieldset{padding:0;border:0;margin:0}
+.cv-book label{font-size:11px;color:#c9c9da;gap:4px}
+.cv-book input,.cv-book textarea,.cv-book select,.cv-pages input{width:100%;padding:8px;border:1px solid var(--line-strong);min-width:0;background:var(--panel-2);color:white;border-radius:6px;font:inherit}
+.cv-book textarea{min-height:78px;resize:vertical}
+.cv-book p{margin:0;font-size:12px;color:#c5c5d6;line-height:1.5;white-space:pre-wrap}
+.cv-book-item{padding:11px 0;border-top:1px solid var(--line-strong)}
+.cv-book button{color:#ddd;background:var(--panel-2);border-radius:6px;border:0;padding:7px;cursor:pointer;font:inherit}
+.cv-book button:hover{background:var(--line-strong)}
+.cv-book button:disabled{opacity:.5}
+.cv-book .cv-go{color:var(--selected-text);background:none;padding:2px}
+.cv-peer{position:absolute;z-index:6;pointer-events:none;color:#2c806a;font-size:12px}
+.cv-peer b{background:currentColor;border:1px solid #fff6;display:block;padding:4px 8px;margin:-4px 0 0 10px;border-radius:0 8px 8px}
+.cv-peer span{color:#fff;white-space:nowrap}
+.cv-peer-selection{position:absolute;pointer-events:none;outline:2px dashed #42caa8;z-index:3}
+.cv-room-dot{padding:3px 6px;color:#81edcb;background:#254239;border-radius:20px}
+@media(max-height:650px){.cv-pages,.cv-screens{max-height:18%}.cv-app .cv-main .cv-rail{gap:2px}.cv-app .cv-main .cv-rail button{min-height:37px}}

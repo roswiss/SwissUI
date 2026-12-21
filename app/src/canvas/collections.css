@@ -1,0 +1,60 @@
+.sui-vars .sui-collections button:not(.sv-link) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+.sui-vars .sui-collections select { width: 100%; }
+.sui-vars .sui-collections .sv-row select { flex: 1; }
+.sui-vars .sui-collections label select { margin-top: 4px; color: var(--text); }
+.sui-vars .sui-collections .sv-target > .sv-row span small { display: block; }
+.sui-vars .sui-collections .sv-color .sv-link { width: 100%; }
+.sui-vars .sui-collections .sv-color small { text-align: left; }
+.sui-vars .sui-collections .sv-color > button:last-child:not(.sv-link) { padding: 4px; }
+.sui-collection-editor {
+  box-sizing: border-box;
+  inset: 0;
+  margin: auto;
+  width: min(430px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: 0 10px 60px #0007;
+  color: var(--text);
+  font: 12px/1.4 Inter, system-ui, sans-serif;
+  color-scheme: dark;
+  overflow-y: auto;
+}
+.sui-collection-editor::backdrop { background: #0f101683; }
+.sui-collection-editor * { min-width: 0; box-sizing: border-box; }
+.sui-collection-editor :is(header, footer, .sc-row) { display: flex; align-items: center; gap: 6px; }
+.sui-collection-editor header { justify-content: space-between; margin-bottom: 14px; font-size: 14px; }
+.sui-collection-editor :is(form, .sc-modes, label, .sc-entry) { display: grid; gap: 6px; grid-template-columns: minmax(0, 1fr); }
+.sui-collection-editor form { gap: 14px; }
+.sui-collection-editor label, .sui-collection-editor small { color: var(--dim); }
+.sui-collection-editor :is(input, textarea, select, button) {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font: inherit;
+  min-height: 30px;
+}
+.sui-collection-editor :is(input, textarea, select) { width: 100%; }
+.sui-collection-editor textarea { resize: vertical; }
+.sui-collection-editor input[type="color"] { padding: 1px; flex: 0 0 32px; cursor: pointer; }
+.sui-collection-editor :is(button, select) { cursor: pointer; }
+.sui-collection-editor button { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.sui-collection-editor :is(input,textarea,select,button):focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+.sui-collection-editor button:enabled:hover { border-color: var(--accent-2); }
+.sui-collection-editor :disabled { cursor: default; opacity: .6; }
+.sui-collection-editor .sc-columns { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px; }
+.sui-collection-editor .sc-columns > :only-child { grid-column: 1 / -1; }
+.sui-collection-editor .sc-entry { padding: 10px; border-radius: 8px; background: var(--panel-2); overflow-wrap: anywhere; }
+.sui-collection-editor .sc-alias { color: var(--selected-text); }
+.sui-collection-editor footer { justify-content: flex-end; border-top: 1px solid var(--line); padding-top: 14px; flex-wrap: wrap; }
+.sui-collection-editor .sc-primary { background: var(--accent-2); color: var(--rail); font-weight: 600; }
+.sui-collection-editor .sc-delete { color: #ffadb7; background: transparent; margin-right: auto; }

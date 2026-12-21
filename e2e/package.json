@@ -1,0 +1,14 @@
+{
+  "name": "rui-e2e",
+  "private": true,
+  "description": "SwissUI browser and Studio visual tests",
+  "scripts": {
+    "shoot": "node shoot-web.js",
+    "compare": "node compare.js",
+    "coregui": "node compare-coregui.js",
+    "test": "node shoot-web.js && node compare.js && node compare-coregui.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

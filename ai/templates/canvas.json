@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "target": "roblox",
+  "meta": {
+    "name": "Canvas",
+    "generator": "swissui-studio/mcp",
+    "designViewport": {
+      "$type": "Vector2",
+      "value": [
+        1920,
+        1080
+      ]
+    }
+  },
+  "root": {
+    "id": "main-gui",
+    "name": "Canvas",
+    "className": "ScreenGui",
+    "properties": {
+      "ScreenInsets": {
+        "$type": "Enum",
+        "enum": "ScreenInsets",
+        "value": "CoreUISafeInsets"
+      }
+    },
+    "children": []
+  }
+}

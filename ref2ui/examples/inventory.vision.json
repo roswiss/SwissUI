@@ -1,0 +1,1497 @@
+{
+ "version": 1,
+ "image": {
+  "width": 1920,
+  "height": 1080
+ },
+ "font_family": "FredokaOne",
+ "ignore": [
+  {
+   "box": [
+    0,
+    0,
+    110,
+    38
+   ],
+   "reason": "Roblox-Topbar (CoreGui)"
+  },
+  {
+   "box": [
+    704,
+    44,
+    518,
+    56
+   ],
+   "reason": "Browser-Hinweis Vollbild (x.com)"
+  },
+  {
+   "box": [
+    0,
+    1016,
+    1920,
+    10
+   ],
+   "reason": "Video-Fortschrittsleiste"
+  },
+  {
+   "box": [
+    0,
+    1048,
+    1920,
+    32
+   ],
+   "reason": "Video-Steuerleiste"
+  },
+  {
+   "box": [
+    1360,
+    250,
+    22,
+    28
+   ],
+   "reason": "Mauszeiger"
+  }
+ ],
+ "background": {
+  "description": "violett-pinker Weltraumnebel mit Sternen, links heller pink, rechts dunkler violett, dunkler Rauchfleck unten Mitte",
+  "protected": false
+ },
+ "nodes": [
+  {
+   "id": "details",
+   "kind": "group",
+   "box": [
+    44,
+    180,
+    400,
+    680
+   ],
+   "parent": null,
+   "z": 1,
+   "layout": "free"
+  },
+  {
+   "id": "header",
+   "kind": "group",
+   "box": [
+    1160,
+    70,
+    710,
+    62
+   ],
+   "parent": null,
+   "z": 1,
+   "layout": "free"
+  },
+  {
+   "id": "grid",
+   "kind": "group",
+   "box": [
+    1160,
+    158,
+    700,
+    532
+   ],
+   "parent": null,
+   "z": 1,
+   "layout": "grid"
+  },
+  {
+   "id": "tooltip",
+   "kind": "panel",
+   "box": [
+    1434,
+    270,
+    287,
+    130
+   ],
+   "parent": null,
+   "z": 20,
+   "description": "dunkles, halbtransparentes Tooltip-Panel"
+  },
+  {
+   "id": "capacity",
+   "kind": "group",
+   "box": [
+    1575,
+    1005,
+    280,
+    45
+   ],
+   "parent": null,
+   "z": 1,
+   "layout": "free"
+  },
+  {
+   "id": "showcase",
+   "kind": "slot",
+   "box": [
+    595,
+    293,
+    520,
+    660
+   ],
+   "parent": null,
+   "z": 0,
+   "slot_kind": "figure",
+   "protected": false,
+   "description": "Roblox-R15-Avatar frontal, Arme leicht abgespreizt, rosa Pullover mit Schleife, blauer Rock, Ganzkörper, Licht von vorne-links, weicher Glow hinter dem Oberkörper"
+  },
+  {
+   "id": "name",
+   "kind": "text",
+   "box": [
+    50,
+    185,
+    140,
+    44
+   ],
+   "parent": "details",
+   "z": 1,
+   "text": "Momo",
+   "align": "left"
+  },
+  {
+   "id": "fav-icon",
+   "kind": "slot",
+   "box": [
+    369,
+    191,
+    31,
+    31
+   ],
+   "parent": "details",
+   "z": 1,
+   "slot_kind": "icon",
+   "protected": false,
+   "description": "blauer vierzackiger Stern"
+  },
+  {
+   "id": "lock-icon",
+   "kind": "slot",
+   "box": [
+    413,
+    190,
+    28,
+    32
+   ],
+   "parent": "details",
+   "z": 1,
+   "slot_kind": "icon",
+   "protected": false,
+   "description": "goldenes Vorhängeschloss"
+  },
+  {
+   "id": "rarity",
+   "kind": "text",
+   "box": [
+    50,
+    243,
+    66,
+    32
+   ],
+   "parent": "details",
+   "z": 1,
+   "text": "Epic",
+   "align": "left"
+  },
+  {
+   "id": "sep",
+   "kind": "divider",
+   "box": [
+    132,
+    243,
+    3,
+    32
+   ],
+   "parent": "details",
+   "z": 1
+  },
+  {
+   "id": "coin-icon",
+   "kind": "slot",
+   "box": [
+    145,
+    246,
+    18,
+    26
+   ],
+   "parent": "details",
+   "z": 1,
+   "slot_kind": "icon",
+   "protected": false,
+   "description": "orange Yen-Münzzeichen"
+  },
+  {
+   "id": "price",
+   "kind": "text",
+   "box": [
+    172,
+    243,
+    94,
+    32
+   ],
+   "parent": "details",
+   "z": 1,
+   "text": "2,500",
+   "align": "left"
+  },
+  {
+   "id": "lvl-label",
+   "kind": "text",
+   "box": [
+    50,
+    293,
+    46,
+    32
+   ],
+   "parent": "details",
+   "z": 1,
+   "text": "Lvl",
+   "align": "left"
+  },
+  {
+   "id": "lvl-value",
+   "kind": "text",
+   "box": [
+    98,
+    293,
+    40,
+    32
+   ],
+   "parent": "details",
+   "z": 1,
+   "text": "56",
+   "align": "left"
+  },
+  {
+   "id": "lvl-max",
+   "kind": "text",
+   "box": [
+    142,
+    293,
+    64,
+    32
+   ],
+   "parent": "details",
+   "z": 1,
+   "text": "/ 60",
+   "align": "left"
+  },
+  {
+   "id": "xp",
+   "kind": "text",
+   "box": [
+    318,
+    303,
+    122,
+    22
+   ],
+   "parent": "details",
+   "z": 1,
+   "text": "7,750/8,280",
+   "align": "right"
+  },
+  {
+   "id": "xp-bar",
+   "kind": "bar",
+   "box": [
+    50,
+    338,
+    392,
+    12
+   ],
+   "parent": "details",
+   "z": 1,
+   "description": "dünne orange Leiste mit Rauten-Enden, fast voll"
+  },
+  {
+   "id": "stat-atk",
+   "kind": "panel",
+   "box": [
+    46,
+    376,
+    396,
+    46
+   ],
+   "parent": "details",
+   "z": 1,
+   "fade": "right",
+   "description": "schwach aufgehellte Zeile"
+  },
+  {
+   "id": "stat-atk-icon",
+   "kind": "slot",
+   "box": [
+    50,
+    384,
+    28,
+    30
+   ],
+   "parent": "stat-atk",
+   "z": 1,
+   "slot_kind": "icon",
+   "protected": false,
+   "description": "helles Icon für ATK"
+  },
+  {
+   "id": "stat-atk-label",
+   "kind": "text",
+   "box": [
+    90,
+    382,
+    70,
+    34
+   ],
+   "parent": "stat-atk",
+   "z": 1,
+   "text": "ATK",
+   "align": "left"
+  },
+  {
+   "id": "stat-atk-value",
+   "kind": "text",
+   "box": [
+    300,
+    382,
+    140,
+    34
+   ],
+   "parent": "stat-atk",
+   "z": 1,
+   "text": "6,300",
+   "align": "right"
+  },
+  {
+   "id": "stat-spd",
+   "kind": "panel",
+   "box": [
+    46,
+    436,
+    396,
+    46
+   ],
+   "parent": "details",
+   "z": 1,
+   "fade": "right",
+   "description": "schwach aufgehellte Zeile"
+  },
+  {
+   "id": "stat-spd-icon",
+   "kind": "slot",
+   "box": [
+    50,
+    444,
+    28,
+    30
+   ],
+   "parent": "stat-spd",
+   "z": 1,
+   "slot_kind": "icon",
+   "protected": false,
+   "description": "helles Icon für SPD"
+  },
+  {
+   "id": "stat-spd-label",
+   "kind": "text",
+   "box": [
+    90,
+    442,
+    70,
+    34
+   ],
+   "parent": "stat-spd",
+   "z": 1,
+   "text": "SPD",
+   "align": "left"
+  },
+  {
+   "id": "stat-spd-value",
+   "kind": "text",
+   "box": [
+    300,
+    442,
+    140,
+    34
+   ],
+   "parent": "stat-spd",
+   "z": 1,
+   "text": "1s",
+   "align": "right"
+  },
+  {
+   "id": "stat-rng",
+   "kind": "panel",
+   "box": [
+    46,
+    496,
+    396,
+    46
+   ],
+   "parent": "details",
+   "z": 1,
+   "fade": "right",
+   "description": "schwach aufgehellte Zeile"
+  },
+  {
+   "id": "stat-rng-icon",
+   "kind": "slot",
+   "box": [
+    50,
+    504,
+    28,
+    30
+   ],
+   "parent": "stat-rng",
+   "z": 1,
+   "slot_kind": "icon",
+   "protected": false,
+   "description": "helles Icon für RNG"
+  },
+  {
+   "id": "stat-rng-label",
+   "kind": "text",
+   "box": [
+    90,
+    502,
+    70,
+    34
+   ],
+   "parent": "stat-rng",
+   "z": 1,
+   "text": "RNG",
+   "align": "left"
+  },
+  {
+   "id": "stat-rng-value",
+   "kind": "text",
+   "box": [
+    300,
+    502,
+    140,
+    34
+   ],
+   "parent": "stat-rng",
+   "z": 1,
+   "text": "7",
+   "align": "right"
+  },
+  {
+   "id": "divider",
+   "kind": "divider",
+   "box": [
+    46,
+    550,
+    392,
+    4
+   ],
+   "parent": "details",
+   "z": 1
+  },
+  {
+   "id": "btn-unequip",
+   "kind": "panel",
+   "box": [
+    46,
+    578,
+    400,
+    56
+   ],
+   "parent": "details",
+   "z": 1,
+   "fade": "right",
+   "description": "halbtransparente helle Knopffläche, abgerundet, nach rechts auslaufend"
+  },
+  {
+   "id": "btn-unequip-icon",
+   "kind": "slot",
+   "box": [
+    60,
+    591,
+    30,
+    30
+   ],
+   "parent": "btn-unequip",
+   "z": 1,
+   "slot_kind": "icon",
+   "protected": false,
+   "description": "helles Icon für Unequip"
+  },
+  {
+   "id": "btn-unequip-label",
+   "kind": "text",
+   "box": [
+    103,
+    586,
+    130,
+    40
+   ],
+   "parent": "btn-unequip",
+   "z": 1,
+   "text": "Unequip",
+   "align": "left"
+  },
+  {
+   "id": "btn-sell",
+   "kind": "panel",
+   "box": [
+    46,
+    652,
+    400,
+    56
+   ],
+   "parent": "details",
+   "z": 1,
+   "fade": "right",
+   "description": "halbtransparente helle Knopffläche, abgerundet, nach rechts auslaufend"
+  },
+  {
+   "id": "btn-sell-icon",
+   "kind": "slot",
+   "box": [
+    60,
+    665,
+    30,
+    30
+   ],
+   "parent": "btn-sell",
+   "z": 1,
+   "slot_kind": "icon",
+   "protected": false,
+   "description": "helles Icon für Sell"
+  },
+  {
+   "id": "btn-sell-label",
+   "kind": "text",
+   "box": [
+    103,
+    660,
+    130,
+    40
+   ],
+   "parent": "btn-sell",
+   "z": 1,
+   "text": "Sell",
+   "align": "left"
+  },
+  {
+   "id": "btn-feed",
+   "kind": "panel",
+   "box": [
+    46,
+    727,
+    400,
+    56
+   ],
+   "parent": "details",
+   "z": 1,
+   "fade": "right",
+   "description": "halbtransparente helle Knopffläche, abgerundet, nach rechts auslaufend"
+  },
+  {
+   "id": "btn-feed-icon",
+   "kind": "slot",
+   "box": [
+    60,
+    740,
+    30,
+    30
+   ],
+   "parent": "btn-feed",
+   "z": 1,
+   "slot_kind": "icon",
+   "protected": false,
+   "description": "helles Icon für Feed"
+  },
+  {
+   "id": "btn-feed-label",
+   "kind": "text",
+   "box": [
+    103,
+    735,
+    130,
+    40
+   ],
+   "parent": "btn-feed",
+   "z": 1,
+   "text": "Feed",
+   "align": "left"
+  },
+  {
+   "id": "btn-view",
+   "kind": "panel",
+   "box": [
+    46,
+    802,
+    400,
+    56
+   ],
+   "parent": "details",
+   "z": 1,
+   "fade": "right",
+   "description": "halbtransparente helle Knopffläche, abgerundet, nach rechts auslaufend"
+  },
+  {
+   "id": "btn-view-icon",
+   "kind": "slot",
+   "box": [
+    60,
+    815,
+    30,
+    30
+   ],
+   "parent": "btn-view",
+   "z": 1,
+   "slot_kind": "icon",
+   "protected": false,
+   "description": "helles Icon für View"
+  },
+  {
+   "id": "btn-view-label",
+   "kind": "text",
+   "box": [
+    103,
+    810,
+    130,
+    40
+   ],
+   "parent": "btn-view",
+   "z": 1,
+   "text": "View",
+   "align": "left"
+  },
+  {
+   "id": "filter",
+   "kind": "panel",
+   "box": [
+    1162,
+    82,
+    56,
+    50
+   ],
+   "parent": "header",
+   "z": 1,
+   "description": "dunkle abgerundete Fläche mit Trichter-Icon"
+  },
+  {
+   "id": "filter-icon",
+   "kind": "slot",
+   "box": [
+    1180,
+    92,
+    20,
+    24
+   ],
+   "parent": "filter",
+   "z": 1,
+   "slot_kind": "icon",
+   "protected": false,
+   "description": "heller Filtertrichter"
+  },
+  {
+   "id": "search",
+   "kind": "panel",
+   "box": [
+    1238,
+    72,
+    520,
+    60
+   ],
+   "parent": "header",
+   "z": 1,
+   "fade": "right",
+   "description": "dunkle abgerundete Suchleiste, nach rechts auslaufend"
+  },
+  {
+   "id": "search-icon",
+   "kind": "slot",
+   "box": [
+    1250,
+    85,
+    34,
+    34
+   ],
+   "parent": "search",
+   "z": 1,
+   "slot_kind": "icon",
+   "protected": false,
+   "description": "Lupe mit Plus"
+  },
+  {
+   "id": "search-text",
+   "kind": "text",
+   "box": [
+    1296,
+    84,
+    100,
+    36
+   ],
+   "parent": "search",
+   "z": 1,
+   "text": "Search",
+   "align": "left"
+  },
+  {
+   "id": "close",
+   "kind": "text",
+   "box": [
+    1800,
+    66,
+    70,
+    64
+   ],
+   "parent": "header",
+   "z": 1,
+   "text": "X",
+   "align": "center",
+   "description": "grosses weisses kursives X mit Schatten"
+  },
+  {
+   "id": "card-c1",
+   "kind": "panel",
+   "box": [
+    1161,
+    177,
+    152,
+    150
+   ],
+   "parent": "grid",
+   "z": 1,
+   "description": "Karte Seltenheit epic, farbiger Verlauf, dunkler Rand, abgerundet"
+  },
+  {
+   "id": "card-c1-portrait",
+   "kind": "slot",
+   "box": [
+    1157,
+    165,
+    160,
+    130
+   ],
+   "parent": "card-c1",
+   "z": 1,
+   "slot_kind": "portrait",
+   "protected": false,
+   "description": "Brustbild der Figur Momo, ragt oben leicht aus der Karte"
+  },
+  {
+   "id": "card-c1-name",
+   "kind": "text",
+   "box": [
+    1181,
+    273,
+    112,
+    30
+   ],
+   "parent": "card-c1",
+   "z": 1,
+   "text": "Momo",
+   "align": "center"
+  },
+  {
+   "id": "card-c1-pill",
+   "kind": "panel",
+   "box": [
+    1197,
+    311,
+    80,
+    28
+   ],
+   "parent": "card-c1",
+   "z": 1,
+   "description": "dunkle Pille"
+  },
+  {
+   "id": "card-c1-lvl",
+   "kind": "text",
+   "box": [
+    1205,
+    313,
+    28,
+    24
+   ],
+   "parent": "card-c1-pill",
+   "z": 1,
+   "text": "Lvl",
+   "align": "left"
+  },
+  {
+   "id": "card-c1-lvlv",
+   "kind": "text",
+   "box": [
+    1237,
+    313,
+    30,
+    24
+   ],
+   "parent": "card-c1-pill",
+   "z": 1,
+   "text": "56",
+   "align": "left"
+  },
+  {
+   "id": "card-c2",
+   "kind": "panel",
+   "box": [
+    1326,
+    159,
+    184,
+    184
+   ],
+   "parent": "grid",
+   "z": 1,
+   "description": "Karte Seltenheit secret, farbiger Verlauf, dunkler Rand, abgerundet",
+   "scale": 1.2
+  },
+  {
+   "id": "card-c2-portrait",
+   "kind": "slot",
+   "box": [
+    1321,
+    144,
+    193,
+    159
+   ],
+   "parent": "card-c2",
+   "z": 1,
+   "slot_kind": "portrait",
+   "protected": true,
+   "description": "Brustbild der Figur Miyabi, ragt oben leicht aus der Karte"
+  },
+  {
+   "id": "card-c2-name",
+   "kind": "text",
+   "box": [
+    1350,
+    275,
+    135,
+    36
+   ],
+   "parent": "card-c2",
+   "z": 1,
+   "text": "Miyabi",
+   "align": "center"
+  },
+  {
+   "id": "card-c2-pill",
+   "kind": "panel",
+   "box": [
+    1369,
+    321,
+    96,
+    33
+   ],
+   "parent": "card-c2",
+   "z": 1,
+   "description": "dunkle Pille"
+  },
+  {
+   "id": "card-c2-lvl",
+   "kind": "text",
+   "box": [
+    1379,
+    323,
+    33,
+    29
+   ],
+   "parent": "card-c2-pill",
+   "z": 1,
+   "text": "Lvl",
+   "align": "left"
+  },
+  {
+   "id": "card-c2-lvlv",
+   "kind": "text",
+   "box": [
+    1418,
+    323,
+    36,
+    29
+   ],
+   "parent": "card-c2-pill",
+   "z": 1,
+   "text": "55",
+   "align": "left"
+  },
+  {
+   "id": "card-c3",
+   "kind": "panel",
+   "box": [
+    1523,
+    177,
+    152,
+    150
+   ],
+   "parent": "grid",
+   "z": 1,
+   "description": "Karte Seltenheit legendary, farbiger Verlauf, dunkler Rand, abgerundet"
+  },
+  {
+   "id": "card-c3-portrait",
+   "kind": "slot",
+   "box": [
+    1519,
+    165,
+    160,
+    130
+   ],
+   "parent": "card-c3",
+   "z": 1,
+   "slot_kind": "portrait",
+   "protected": true,
+   "description": "Brustbild der Figur Rogita, ragt oben leicht aus der Karte"
+  },
+  {
+   "id": "card-c3-name",
+   "kind": "text",
+   "box": [
+    1543,
+    273,
+    112,
+    30
+   ],
+   "parent": "card-c3",
+   "z": 1,
+   "text": "Rogita",
+   "align": "center"
+  },
+  {
+   "id": "card-c3-pill",
+   "kind": "panel",
+   "box": [
+    1559,
+    311,
+    80,
+    28
+   ],
+   "parent": "card-c3",
+   "z": 1,
+   "description": "dunkle Pille"
+  },
+  {
+   "id": "card-c3-lvl",
+   "kind": "text",
+   "box": [
+    1567,
+    313,
+    28,
+    24
+   ],
+   "parent": "card-c3-pill",
+   "z": 1,
+   "text": "Lvl",
+   "align": "left"
+  },
+  {
+   "id": "card-c3-lvlv",
+   "kind": "text",
+   "box": [
+    1599,
+    313,
+    30,
+    24
+   ],
+   "parent": "card-c3-pill",
+   "z": 1,
+   "text": "57",
+   "align": "left"
+  },
+  {
+   "id": "card-c4",
+   "kind": "panel",
+   "box": [
+    1704,
+    177,
+    152,
+    150
+   ],
+   "parent": "grid",
+   "z": 1,
+   "description": "Karte Seltenheit epic, farbiger Verlauf, dunkler Rand, abgerundet"
+  },
+  {
+   "id": "card-c4-portrait",
+   "kind": "slot",
+   "box": [
+    1700,
+    165,
+    160,
+    130
+   ],
+   "parent": "card-c4",
+   "z": 1,
+   "slot_kind": "portrait",
+   "protected": false,
+   "description": "Brustbild der Figur Momo, ragt oben leicht aus der Karte"
+  },
+  {
+   "id": "card-c4-name",
+   "kind": "text",
+   "box": [
+    1724,
+    273,
+    112,
+    30
+   ],
+   "parent": "card-c4",
+   "z": 1,
+   "text": "Momo",
+   "align": "center"
+  },
+  {
+   "id": "card-c4-pill",
+   "kind": "panel",
+   "box": [
+    1740,
+    311,
+    80,
+    28
+   ],
+   "parent": "card-c4",
+   "z": 1,
+   "description": "dunkle Pille"
+  },
+  {
+   "id": "card-c4-lvl",
+   "kind": "text",
+   "box": [
+    1748,
+    313,
+    28,
+    24
+   ],
+   "parent": "card-c4-pill",
+   "z": 1,
+   "text": "Lvl",
+   "align": "left"
+  },
+  {
+   "id": "card-c4-lvlv",
+   "kind": "text",
+   "box": [
+    1780,
+    313,
+    30,
+    24
+   ],
+   "parent": "card-c4-pill",
+   "z": 1,
+   "text": "56",
+   "align": "left"
+  },
+  {
+   "id": "card-c5",
+   "kind": "panel",
+   "box": [
+    1161,
+    356,
+    152,
+    150
+   ],
+   "parent": "grid",
+   "z": 1,
+   "description": "Karte Seltenheit rare, farbiger Verlauf, dunkler Rand, abgerundet"
+  },
+  {
+   "id": "card-c5-portrait",
+   "kind": "slot",
+   "box": [
+    1157,
+    344,
+    160,
+    130
+   ],
+   "parent": "card-c5",
+   "z": 1,
+   "slot_kind": "portrait",
+   "protected": true,
+   "description": "Brustbild der Figur Edward, ragt oben leicht aus der Karte"
+  },
+  {
+   "id": "card-c5-name",
+   "kind": "text",
+   "box": [
+    1181,
+    452,
+    112,
+    30
+   ],
+   "parent": "card-c5",
+   "z": 1,
+   "text": "Edward",
+   "align": "center"
+  },
+  {
+   "id": "card-c5-pill",
+   "kind": "panel",
+   "box": [
+    1197,
+    490,
+    80,
+    28
+   ],
+   "parent": "card-c5",
+   "z": 1,
+   "description": "dunkle Pille"
+  },
+  {
+   "id": "card-c5-lvl",
+   "kind": "text",
+   "box": [
+    1205,
+    492,
+    28,
+    24
+   ],
+   "parent": "card-c5-pill",
+   "z": 1,
+   "text": "Lvl",
+   "align": "left"
+  },
+  {
+   "id": "card-c5-lvlv",
+   "kind": "text",
+   "box": [
+    1237,
+    492,
+    30,
+    24
+   ],
+   "parent": "card-c5-pill",
+   "z": 1,
+   "text": "58",
+   "align": "left"
+  },
+  {
+   "id": "card-c1-check",
+   "kind": "slot",
+   "box": [
+    1270,
+    188,
+    30,
+    26
+   ],
+   "parent": "card-c1",
+   "z": 1,
+   "slot_kind": "icon",
+   "protected": false,
+   "description": "gelber Haken (ausgerüstet)"
+  },
+  {
+   "id": "card-c6",
+   "kind": "panel",
+   "box": [
+    1342,
+    356,
+    152,
+    150
+   ],
+   "parent": "grid",
+   "z": 1,
+   "description": "leerer Platz: halbtransparent violett, dunklerer Rand, feines Punktmuster"
+  },
+  {
+   "id": "card-c7",
+   "kind": "panel",
+   "box": [
+    1523,
+    356,
+    152,
+    150
+   ],
+   "parent": "grid",
+   "z": 1,
+   "description": "leerer Platz: halbtransparent violett, dunklerer Rand, feines Punktmuster"
+  },
+  {
+   "id": "card-c8",
+   "kind": "panel",
+   "box": [
+    1704,
+    356,
+    152,
+    150
+   ],
+   "parent": "grid",
+   "z": 1,
+   "description": "leerer Platz: halbtransparent violett, dunklerer Rand, feines Punktmuster"
+  },
+  {
+   "id": "card-c9",
+   "kind": "panel",
+   "box": [
+    1161,
+    538,
+    152,
+    150
+   ],
+   "parent": "grid",
+   "z": 1,
+   "description": "leerer Platz: halbtransparent violett, dunklerer Rand, feines Punktmuster"
+  },
+  {
+   "id": "card-c10",
+   "kind": "panel",
+   "box": [
+    1342,
+    538,
+    152,
+    150
+   ],
+   "parent": "grid",
+   "z": 1,
+   "description": "leerer Platz: halbtransparent violett, dunklerer Rand, feines Punktmuster"
+  },
+  {
+   "id": "tt-name",
+   "kind": "text",
+   "box": [
+    1452,
+    286,
+    94,
+    36
+   ],
+   "parent": "tooltip",
+   "z": 1,
+   "text": "Miyabi",
+   "align": "left"
+  },
+  {
+   "id": "tt-fav",
+   "kind": "slot",
+   "box": [
+    1654,
+    294,
+    24,
+    22
+   ],
+   "parent": "tooltip",
+   "z": 1,
+   "slot_kind": "icon",
+   "protected": false,
+   "description": "weisser Stern"
+  },
+  {
+   "id": "tt-lock",
+   "kind": "slot",
+   "box": [
+    1683,
+    290,
+    20,
+    26
+   ],
+   "parent": "tooltip",
+   "z": 1,
+   "slot_kind": "icon",
+   "protected": false,
+   "description": "goldenes Schloss"
+  },
+  {
+   "id": "tt-rarity",
+   "kind": "text",
+   "box": [
+    1452,
+    326,
+    70,
+    22
+   ],
+   "parent": "tooltip",
+   "z": 1,
+   "text": "Secret",
+   "align": "left"
+  },
+  {
+   "id": "tt-sep1",
+   "kind": "divider",
+   "box": [
+    1532,
+    327,
+    2,
+    20
+   ],
+   "parent": "tooltip",
+   "z": 1
+  },
+  {
+   "id": "tt-astral-icon",
+   "kind": "slot",
+   "box": [
+    1539,
+    328,
+    26,
+    16
+   ],
+   "parent": "tooltip",
+   "z": 1,
+   "slot_kind": "icon",
+   "protected": false,
+   "description": "grünes Flügel-Emblem"
+  },
+  {
+   "id": "tt-astral",
+   "kind": "text",
+   "box": [
+    1567,
+    326,
+    62,
+    22
+   ],
+   "parent": "tooltip",
+   "z": 1,
+   "text": "Astral",
+   "align": "left"
+  },
+  {
+   "id": "tt-sep2",
+   "kind": "divider",
+   "box": [
+    1637,
+    327,
+    2,
+    20
+   ],
+   "parent": "tooltip",
+   "z": 1
+  },
+  {
+   "id": "tt-coin",
+   "kind": "slot",
+   "box": [
+    1645,
+    328,
+    15,
+    16
+   ],
+   "parent": "tooltip",
+   "z": 1,
+   "slot_kind": "icon",
+   "protected": false,
+   "description": "orange Yen-Zeichen"
+  },
+  {
+   "id": "tt-price",
+   "kind": "text",
+   "box": [
+    1660,
+    326,
+    44,
+    22
+   ],
+   "parent": "tooltip",
+   "z": 1,
+   "text": "500",
+   "align": "left"
+  },
+  {
+   "id": "tt-lvl",
+   "kind": "text",
+   "box": [
+    1452,
+    358,
+    32,
+    22
+   ],
+   "parent": "tooltip",
+   "z": 1,
+   "text": "Lvl",
+   "align": "left"
+  },
+  {
+   "id": "tt-lvlv",
+   "kind": "text",
+   "box": [
+    1484,
+    358,
+    30,
+    22
+   ],
+   "parent": "tooltip",
+   "z": 1,
+   "text": "55",
+   "align": "left"
+  },
+  {
+   "id": "tt-lvlmax",
+   "kind": "text",
+   "box": [
+    1514,
+    358,
+    42,
+    22
+   ],
+   "parent": "tooltip",
+   "z": 1,
+   "text": "/ 60",
+   "align": "left"
+  },
+  {
+   "id": "tt-xp",
+   "kind": "text",
+   "box": [
+    1600,
+    364,
+    104,
+    16
+   ],
+   "parent": "tooltip",
+   "z": 1,
+   "text": "6,600/8,150",
+   "align": "right"
+  },
+  {
+   "id": "tt-bar",
+   "kind": "bar",
+   "box": [
+    1452,
+    386,
+    250,
+    8
+   ],
+   "parent": "tooltip",
+   "z": 1
+  },
+  {
+   "id": "cap-label",
+   "kind": "text",
+   "box": [
+    1580,
+    1012,
+    116,
+    34
+   ],
+   "parent": "capacity",
+   "z": 1,
+   "text": "Capacity",
+   "align": "left"
+  },
+  {
+   "id": "cap-icon",
+   "kind": "slot",
+   "box": [
+    1707,
+    1012,
+    36,
+    34
+   ],
+   "parent": "capacity",
+   "z": 1,
+   "slot_kind": "icon",
+   "protected": false,
+   "description": "Rucksack-Icon hellgrau"
+  },
+  {
+   "id": "cap-value",
+   "kind": "text",
+   "box": [
+    1754,
+    1008,
+    92,
+    38
+   ],
+   "parent": "capacity",
+   "z": 1,
+   "text": "5 / 50",
+   "align": "left"
+  }
+ ]
+}
