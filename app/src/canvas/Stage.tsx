@@ -33,9 +33,9 @@ type Props={
  grid:boolean;snap:boolean;dark:boolean;warn:(text:string)=>void;
 };
 const tools=[
- ["select","Auswahl · V",MousePointer2],["pan","Hand · H oder Leertaste",Hand],["frame","Frame · F",FrameIcon],
- ["rectangle","Rechteck · R",Square],["ellipse","Ellipse · O",Circle],["line","Linie · L",Minus],
- ["text","Text · T",Type],["button","Button · B",MousePointerClick],["gradient","Farbverlauf · G",Blend]
+ ["select","Select · V",MousePointer2],["pan","Pan · H or Space",Hand],["frame","Frame · F",FrameIcon],
+ ["rectangle","Rectangle · R",Square],["ellipse","Ellipse · O",Circle],["line","Line · L",Minus],
+ ["text","Text · T",Type],["button","Button · B",MousePointerClick],["gradient","Gradient · G",Blend]
 ] as const;
 type Gesture={move:(p:Point,dx:number,dy:number,e:Ptr)=>void;end:(e:Ptr)=>void};
 const place=(b:Box):CSSProperties=>({left:b.x,top:b.y,width:b.w,height:b.h});

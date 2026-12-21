@@ -1429,9 +1429,9 @@ def safe_area_checks(ctx, rule_list, theme):
             continue
         for other in inter:
             if order(sg) >= order(other):
-                ctx.warn("W6", f"Overlay {sg['id']} (DisplayOrder {order(sg)}) liegt nicht unter {other['id']} (DisplayOrder {order(other)}) und kann dessen Buttons verdecken")
+                ctx.warn("W6", f"Overlay {sg['id']} (DisplayOrder {order(sg)}) can cover buttons on {other['id']} (DisplayOrder {order(other)}). Lower the overlay display order.")
         if enum_val(sg.get("properties", {}).get("ScreenInsets"), "CoreUISafeInsets") != "None":
-            ctx.warn("W6", f"Overlay {sg['id']} hat nicht ScreenInsets None und reicht damit nicht hinter die TopBar")
+            ctx.warn("W6", f"Overlay {sg['id']} does not extend behind the top bar because ScreenInsets is not None")
 
 
 # ---------------------------------------------------------------- Stapelreihenfolge (W10)

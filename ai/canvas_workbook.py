@@ -138,7 +138,7 @@ def title(value, length=100):
 
 def catalogue(project):
     book = project.get("extensions", {}).get(BOOK)
-    return book["index"] if book else [{"id": MAIN, "name": "Seite 1"}]
+    return book["index"] if book else [{"id": MAIN, "name": "Page 1"}]
 
 
 def page(project, page_id=MAIN):

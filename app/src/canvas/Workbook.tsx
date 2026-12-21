@@ -26,7 +26,7 @@ export function Pages({ws,open,edit,commit}:{ws:Workspace;open:(id:string)=>void
  if(!page)return null;
  const action=(action:string,data:object={})=>commit([{op:"page",id:page.id,action,...data}],[]);
  function prepare(kind:string){
-   setForm(kind);setName(kind==="rename"?page.name:kind==="duplicate"?page.name+" Kopie":"Seite "+(pages.length+1));
+   setForm(kind);setName(kind==="rename"?page.name:kind==="duplicate"?page.name+" Copy":"Page "+(pages.length+1));
  }
  return <section className="cv-pages">
    <div className="cv-row"><strong>Pages</strong><span className="cv-spacer"/>

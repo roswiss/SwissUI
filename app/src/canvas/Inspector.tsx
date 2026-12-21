@@ -147,22 +147,22 @@ export default function Inspector(p:Props) {
  }
  const boundText=typeof prop(resolved,"Text","")!=="string";
  return <div className="cv-inspector">
-   <div className="cv-tabs">{["Design","Prototyp","FX"].map(s=><button key={s} aria-pressed={tab===s} onClick={()=>setTab(s)}>{s}</button>)}</div>
+   <div className="cv-tabs">{["Design","Prototype","FX"].map(s=><button key={s} aria-pressed={tab===s} onClick={()=>setTab(s)}>{s}</button>)}</div>
    {tab==="FX"?<StudioFx key={id} doc={raw} node={isGroup?undefined:n} ws={p.ws} canEdit={edit} disabled={!edit||locked} commit={commit}/>:
-   tab==="Prototyp"?<div className="cv-extra"><Prototype doc={raw} selected={n} commit={commit} play={p.play}/></div>:
+   tab==="Prototype"?<div className="cv-extra"><Prototype doc={raw} selected={n} commit={commit} play={p.play}/></div>:
    !n||!f.parent?<><Section title="Canvas">
      <div className="cv-two">
-       <Field name="B" num value={p.w} min={1} max={16384} set={v=>commit([{op:"viewport",size:[Math.round(v),p.h]}])} disabled={!edit}/>
+       <Field name="W" num value={p.w} min={1} max={16384} set={v=>commit([{op:"viewport",size:[Math.round(v),p.h]}])} disabled={!edit}/>
        <Field name="H" num value={p.h} min={1} max={16384} set={v=>commit([{op:"viewport",size:[p.w,Math.round(v)]}])} disabled={!edit}/>
      </div>
      <p className="cv-hint">Design size defines the visible frame. You can keep working outside it.</p>
      {screen&&<label className="cv-switch"><input type="checkbox" disabled={!edit||locked||(enabled!==undefined&&!menu)} checked={menu} onChange={e=>commit([{op:"menu",id:screen.id,enabled:e.target.checked}])}/>Full-screen menu</label>}
      <p className="cv-hint">Hide Roblox touch controls when the menu opens.</p>
      {doc.themes?.available&&<select aria-label="Theme" value={p.theme||doc.themes.default} onChange={e=>p.setTheme(e.target.value)}>{doc.themes.available.map(t=><option key={t}>{t}</option>)}</select>}
-    </Section><Section title="Workspace">{[["grid","Punktraster",p.grid],["snap","Intelligente Hilfslinien",p.snap],["dark","Dunkle Arbeitsfläche",p.dark]].map(([k,name,checked])=>
+    </Section><Section title="Workspace">{[["grid","Dot grid",p.grid],["snap","Smart guides",p.snap],["dark","Dark canvas",p.dark]].map(([k,name,checked])=>
        <label key={String(k)} className="cv-switch"><input type="checkbox" checked={!!checked} onChange={()=>p.toggle(String(k))}/>{name}</label>)}</Section>
      {rulerScreen&&<GuideControls doc={raw} id={rulerScreen.id} box={{x:0,y:0,w:p.w,h:p.h}} disabled={!edit||!!frames.get(rulerScreen.id)?.blocked} commit={commit}/>}
-     <Section title="Shortcuts"><div className="cv-shortcuts">{[["Verschieben","Leertaste + Ziehen"],["Zoomen","Mausrad"],["Rechteck / Ellipse","R / O"],["Frame / Text","F / T"],["Farbverlauf","G"],["Alles einpassen","⇧ 1"],["Auswahl einpassen","⇧ 2"],["Duplizieren","Strg D"],["Gruppieren","Strg G"],["Panels ausblenden","Tab"]].map(([a,b])=><div key={a}>{a}<kbd>{b}</kbd></div>)}</div></Section></>:
+     <Section title="Shortcuts"><div className="cv-shortcuts">{[["Pan","Space + drag"],["Zoom","Mouse wheel"],["Rectangle / ellipse","R / O"],["Frame / Text","F / T"],["Gradient","G"],["Fit all","⇧ 1"],["Fit selection","⇧ 2"],["Duplicate","Ctrl D"],["Group","Ctrl G"],["Hide panels","Tab"]].map(([a,b])=><div key={a}>{a}<kbd>{b}</kbd></div>)}</div></Section></>:
    <div key={id}>
     <div className="cv-titleline">{isGroup?<strong>{ids.length} Ebenen</strong>:<input aria-label="Layer name" key={n.name} defaultValue={n.name} disabled={!edit||locked} onKeyDown={e=>{if(e.key==="Enter")e.currentTarget.blur();}} onBlur={e=>{if(e.target.value.trim()&&n.name!==e.target.value)set({name:e.target.value.trim()});}}/>}
        <button title="Duplicate · Ctrl D" disabled={!edit} onClick={()=>p.command("duplicate")}><CopyPlus/></button>
@@ -179,8 +179,8 @@ export default function Inspector(p:Props) {
        {!isGroup&&b&&par&&<div className="cv-two">
          <Field name="X" num disabled={noDrag} value={round(b.x-par.x)} set={v=>commit([moveOp(n,v+par.x-b.x,0,b,par)])}/>
          <Field name="Y" num disabled={noDrag} value={round(b.y-par.y)} set={v=>commit([moveOp(n,0,v+par.y-b.y,b,par)])}/>
-         <Field name="B" num min={1} hint="Breite" value={round(b.w)} set={v=>dimension("w",v)}/>
-         <Field name="H" num min={1} hint="Höhe" value={round(b.h)} set={v=>dimension("h",v)}/>
+         <Field name="W" num min={1} hint="Width" value={round(b.w)} set={v=>dimension("w",v)}/>
+         <Field name="H" num min={1} hint="Height" value={round(b.h)} set={v=>dimension("h",v)}/>
        </div>}
        {!isGroup&&!noDrag&&(b?.sources?.Position||b?.sources?.Size)&&<p className="cv-hint">Aktive Layoutregel · {b.sources.Position?.id??b.sources.Size?.id}</p>}
      </Section>

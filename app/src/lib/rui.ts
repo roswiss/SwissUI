@@ -117,12 +117,12 @@ export interface Device {
 
 // Gleiche Bildschirme wie die E2E-Szenarien, die gegen Roblox Studio gemessen sind
 export const DEVICES: Device[] = [
-  { id: "desktop", label: "Desktop", hint: "1920 × 1080, Maus", w: 1920, h: 1080, touch: false },
-  { id: "tablet", label: "Tablet", hint: "1024 × 768, Maus", w: 1024, h: 768, touch: false },
-  { id: "phone", label: "Phone", hint: "844 × 390, Maus", w: 844, h: 390, touch: false },
-  { id: "touch", label: "Touch", hint: "736 × 414, Touch-Eingabe", w: 736, h: 414, touch: true },
-  { id: "portrait", label: "Hochformat", hint: "390 × 844, Touch-Eingabe", w: 390, h: 844, touch: true },
-  { id: "small", label: "Klein", hint: "320 × 568, Touch-Eingabe", w: 320, h: 568, touch: true },
+  { id: "desktop", label: "Desktop", hint: "1920 × 1080, Mouse", w: 1920, h: 1080, touch: false },
+  { id: "tablet", label: "Tablet", hint: "1024 × 768, Mouse", w: 1024, h: 768, touch: false },
+  { id: "phone", label: "Phone", hint: "844 × 390, Mouse", w: 844, h: 390, touch: false },
+  { id: "touch", label: "Touch", hint: "736 × 414, Touch", w: 736, h: 414, touch: true },
+  { id: "portrait", label: "Portrait", hint: "390 × 844, Touch", w: 390, h: 844, touch: true },
+  { id: "small", label: "Small", hint: "320 × 568, Touch", w: 320, h: 568, touch: true },
 ];
 
 export const rootsOf = (doc: RuiDoc | null): RuiNode[] => (doc ? doc.screens ?? (doc.root ? [doc.root] : []) : []);

@@ -26,7 +26,7 @@ import "./canvas.css";
 
 type Props={docs:DocEntry[];initial:string;live:LiveEntry[];onOpen:(id:string)=>void;exit:()=>void;destination?:Destination;arrived:()=>void};
 const empty:RuiDoc={};
-const tabs=[["File",Layers3],["AI",Sparkles],["Assets",Photo],["Components",Component],["Variables",Variable],["Team",MessageCircle]] as const;
+const tabs=[["File",Layers3],["AI",Sparkles],["Assets",Photo],["Library",Component],["Variables",Variable],["Team",MessageCircle]] as const;
 type Display="left"|"right"|"dark"|"grid"|"snap";
 const preference=(k:string,f:boolean)=>localStorage.getItem("canvas."+k)===null?f:localStorage.getItem("canvas."+k)==="1";
 const safeName=(n:string)=>n.replace(/[^a-zA-Z0-9_-]+/g,"-")||"Design";
@@ -84,7 +84,7 @@ export default function Canvas({docs,initial,live,onOpen,exit,destination,arrive
  const snapshot=presenter?.preview?JSON.stringify(presenter.preview.values):"";
  const doc=useMemo(()=>playing?playable(source,values):snapshot?playable(source,JSON.parse(snapshot)):
    route?route.project(source):simulate(source,ops),[source,ops,playing,values,snapshot,route]);
- const following=presenter?{label:presenter.name+" · Prototyp",id:presenter.aim?.id||"",prototype:true}:
+ const following=presenter?{label:presenter.name+" · Prototype",id:presenter.aim?.id||"",prototype:true}:
    activity?{label:[activity.thread,route?.title,frames.get(focusId)?.node.name||focusId].filter((s,i,a)=>s&&a.indexOf(s)===i).join(" · "),id:focusId,prototype:false}:undefined;
  const selected=frames.get(ids[0])?.node;
  const design=designSize(raw),devicePreset=DEVICES.find(d=>d.id===device);
@@ -231,7 +231,7 @@ export default function Canvas({docs,initial,live,onOpen,exit,destination,arrive
    if(!file){imageFile.current?.click();return;}
    try{
      if(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>8*1024*1024)throw new Error("PNG, JPEG oder WebP bis 8 MB wählen.");
-     setBusy("Bild wird importiert …");
+     setBusy("Importing image …");
      const dataUrl=await new Promise<string>((yes,no)=>{const r=new FileReader();r.onload=()=>yes(String(r.result));r.onerror=no;r.readAsDataURL(file);});
      const result=await canvasApi("asset",{dataUrl});
      const bitmap=await createImageBitmap(file),k=Math.min(1,Math.max(100,w*.6)/bitmap.width,Math.max(100,h*.6)/bitmap.height);
@@ -289,7 +289,7 @@ export default function Canvas({docs,initial,live,onOpen,exit,destination,arrive
  async function renderPng(){
    if(!ws)return;
    try{
-     setBusy("PNG wird gerendert …");
+     setBusy("Rendering PNG …");
      const r=await canvasApi("png",{id:ws.id,pageId:ws.pageId,revision:ws.revision,width:w,height:h,theme,touch:devicePreset?.touch});
      if(r.dataUrl){const a=document.createElement("a");a.href=r.dataUrl;a.download=safeName(title)+".png";a.click();}
    }catch(e){setError((e as Error).message);}finally{setBusy("");}
@@ -336,7 +336,7 @@ export default function Canvas({docs,initial,live,onOpen,exit,destination,arrive
         <Layers doc={liveDoc??raw} frames={layerFrames} live={drawing} saved={liveDoc?frames:undefined}
           edit={edit&&!liveDoc} boxes={session.frame?.boxes??boxes} {...{ids,select,hover,setHover,command,commit}} focus={fit}/>
       </>:<div className="cv-side-content">
-        {panel==="Components"?<Symbols key={ids[0]||""} doc={raw} id={ids[0]||""} parent={parent} edit={edit&&!disabled} commit={commit} focus={chooseLayer}/>:
+        {panel==="Library"?<Symbols key={ids[0]||""} doc={raw} id={ids[0]||""} parent={parent} edit={edit&&!disabled} commit={commit} focus={chooseLayer}/>:
          panel==="Team"&&ws?<Team key={ws.id+ws.pageId} room={room} ws={ws} doc={raw} id={ids[0]||""} edit={edit&&!disabled} commit={commit} live={live.map(l=>l.thread)} focus={chooseLayer} restore={k=>void api.restore(false,k)}/>:
          panel==="Variables"?<Variables doc={raw} resolved={source} selected={selected} commit={commit}/>:
          panel==="Assets"?<>
@@ -393,7 +393,7 @@ export default function Canvas({docs,initial,live,onOpen,exit,destination,arrive
         motion={motion} session={session} peers={presenter?[presenter]:peers.filter(peer=>!peer.preview)}
         track={(q,aim)=>{room.pointer.current=q?{...q,aim}:undefined;}}
        preview={api.preview} root={parent} touch={devicePreset?.touch??false} devicePreview={!!devicePreset} width={w} height={h} grid={panels.grid} dark={panels.dark} snap={panels.snap} warn={setError}/>}
-     {showLoading&&<div className="cv-loading">{busy||"Dokument wird geöffnet …"}</div>}
+     {showLoading&&<div className="cv-loading">{busy||"Opening document …"}</div>}
      {ws&&!ws.editable&&!playing&&<button className="cv-readonly" onClick={()=>create(true)}>Example · Edit a copy</button>}
      {(complaint||notice)&&<div role="status" className={"cv-toast"+(complaint?" error":"")}>
        <span>{complaint||notice}</span>{complaint&&<>
